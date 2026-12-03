@@ -1,5 +1,7 @@
 # Later milestones
 
+The portfolio now includes project case studies, evidence-backed Skills and a separate Tools catalogue. The [inventory record](TOOLS_INVENTORY.md) documents the basis for each type of claim.
+
 ## Interactive project demonstrations
 
 Let visitors try a meaningful workflow from the portfolio without cloning either repository. Describe what the demonstration exercises before visitors start.
@@ -12,6 +14,6 @@ Let visitors try a meaningful workflow from the portfolio without cloning either
 
 ## Other future work
 
-- Verify portfolio copy, project status and links, skills and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
+- Verify portfolio copy, project status and links, skills, tool associations and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
 - Develop draggable and minimisable project windows, animated sprites, wallpaper settings and optional discoveries.
 - Configure GitHub Pages deployment after review and prepare a PDF companion later.

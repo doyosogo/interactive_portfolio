@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { artwork, publicAssetUrl } from './assets'
-import { projects, skills, type Project, type SkillId } from './projects'
+import { projectHash, projects, skills, type Project, type SkillId } from './projects'
 import { ArtFigure, Window } from './windows'
+import { ToolsCatalogue } from './ToolsCatalogue'
 
 const skillIds = Object.keys(skills) as SkillId[]
-const projectHash = (project: Project) => `#project-${project.id}`
 const projectFromLocation = () => projects.find(project => projectHash(project) === window.location.hash)
 
 export function ProjectSections() {
@@ -15,7 +15,7 @@ export function ProjectSections() {
   const scrollArea = useRef<HTMLDivElement>(null)
   const projectsHeading = useRef<HTMLHeadingElement>(null)
   const allSkillsButton = useRef<HTMLButtonElement>(null)
-  const opener = useRef<{ link: HTMLAnchorElement; project: Project } | null>(null)
+  const openerId = useRef<string | undefined>(undefined)
   const previousProject = useRef<Project | undefined>(undefined)
   const visibleProjects = activeSkill ? projects.filter(project => project.evidence[activeSkill]) : projects
 
@@ -34,23 +34,23 @@ export function ProjectSections() {
     if (!modal) return
 
     if (activeProject) {
+      const entry = window.history.state
+      openerId.current = entry?.portfolioProject === projectHash(activeProject) ? entry.openerId : undefined
       if (!modal.open) modal.showModal()
       if (scrollArea.current) scrollArea.current.scrollTop = 0
       closeButton.current?.focus()
     } else if (modal.open) {
       modal.close()
-      const trigger = opener.current
+      const trigger = openerId.current ? document.getElementById(openerId.current) : null
       const fallback = previousProject.current
         ? document.querySelector<HTMLAnchorElement>(`#projects a[href="${projectHash(previousProject.current)}"]`)
         : null
-      const target = trigger?.project === previousProject.current && trigger?.link.isConnected
-        ? trigger.link
-        : fallback ?? projectsHeading.current
+      const target = trigger ?? fallback ?? projectsHeading.current
       // Fragment traversal can reset focus after popstate. Restore it after that step.
       requestAnimationFrame(() => {
-        if (!modal.open && target?.isConnected) target.focus({ preventScroll: target === trigger?.link })
+        if (!modal.open && target?.isConnected) target.focus({ preventScroll: target === trigger })
       })
-      opener.current = null
+      openerId.current = undefined
     }
     previousProject.current = activeProject
   }, [activeProject])
@@ -59,10 +59,9 @@ export function ProjectSections() {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
     event.preventDefault()
-    opener.current = { link: event.currentTarget, project }
     // Only entries created here have a known portfolio page immediately behind them.
     const hash = projectHash(project)
-    window.history.pushState({ portfolioProject: hash }, '', hash)
+    window.history.pushState({ portfolioProject: hash, openerId: event.currentTarget.id }, '', hash)
     setActiveProject(project)
   }
 
@@ -88,13 +87,13 @@ export function ProjectSections() {
         <div className="project-grid">
           {visibleProjects.map(project => (
             <article key={project.id}>
-              <Window title={project.name} className={project.id} project>
+              <Window title={project.name} className={project.id} heading>
                 <ArtFigure art={artwork[project.id]} label="Project illustration" />
                 <div className="project-info">
                   <p>{project.description}</p>
                   <ul className="tags">{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
                   <p className="status">{project.status}</p>
-                  <a className="button case-study-link" href={projectHash(project)} onClick={event => openProject(event, project)}>
+                  <a id={`card-project-${project.id}`} className="button case-study-link" href={projectHash(project)} onClick={event => openProject(event, project)}>
                     Explore {project.name}
                   </a>
                 </div>
@@ -124,7 +123,7 @@ export function ProjectSections() {
               <ul>
                 {visibleProjects.map(project => (
                   <li key={project.id}>
-                    <a href={projectHash(project)} onClick={event => openProject(event, project)}>{project.name} case study</a>
+                    <a id={`skill-${activeSkill}-project-${project.id}`} href={projectHash(project)} onClick={event => openProject(event, project)}>{project.name} case study</a>
                     <p>{project.evidence[activeSkill]}</p>
                   </li>
                 ))}
@@ -133,6 +132,8 @@ export function ProjectSections() {
           )}
         </div>
       </section>
+
+      <ToolsCatalogue onOpenProject={openProject} />
 
       <dialog
         className={`window project-dialog ${activeProject?.id ?? ''}`}

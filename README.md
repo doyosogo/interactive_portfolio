@@ -1,6 +1,6 @@
 # Victor's pixel desktop
 
-Victor Godoy's software development portfolio. Milestone 2 adds shareable PAWTEL and Rostaroo case studies, genuine synthetic-data screenshots and skills linked to implementation evidence.
+Victor Godoy's software development portfolio. The portfolio includes shareable PAWTEL and Rostaroo case studies, evidence-backed Skills and a searchable Tools catalogue.
 
 ## Setup and preview
 
@@ -27,8 +27,14 @@ The eventual GitHub Pages target is `https://doyosogo.github.io/interactive_port
 
 Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. The shared project links use `#project-pawtel` and `#project-rostaroo` and can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo’s documented walkthrough runs locally. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
 
+## Tools catalogue
+
+The [Tools section](http://127.0.0.1:5173/interactive_portfolio/#tools) covers familiarity across projects, coursework, design and daily development. Search by name or alias, narrow by category and select a tool for details. Project links appear where the source supports the association. Tools filters are independent of Skills.
+
+Edit catalogue records in `src/tools.ts` and record the basis for project links and additions in [TOOLS_INVENTORY.md](docs/TOOLS_INVENTORY.md).
+
 ## Review a production build
 
-Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4182 --strictPort` and open [the production preview](http://127.0.0.1:4182/interactive_portfolio/).
+Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4183 --strictPort` and open [the production preview](http://127.0.0.1:4183/interactive_portfolio/).
 
-Check both direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner evidence, then select All projects to restore both cards. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.
+In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check both direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner evidence, then select All projects to restore both cards. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.

@@ -37,6 +37,8 @@ export type Project = {
   showcase?: { url: string; description: string }
 }
 
+export const projectHash = (project: Project) => `#project-${project.id}`
+
 export const projects: readonly Project[] = [
   {
     id: 'pawtel',
