@@ -86,6 +86,7 @@ const projectRegistry = [
   },
   {
     id: 'rostaroo',
+    demo: 'rostaroo-roster',
     name: 'Rostaroo',
     description: 'Weekly staff rostering for Adelaide cafés and restaurants.',
     status: 'Full-stack portfolio project with a local demo.',

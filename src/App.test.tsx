@@ -53,6 +53,25 @@ describe('portfolio projects', () => {
     expect(within(dialog).getByRole('status').textContent).toContain('No request submitted')
   })
 
+  it('reopens the Rostaroo demo with a fresh draft after closing the case study', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const card = screen.getByRole('link', { name: 'Explore Rostaroo' })
+    await user.click(card)
+    let dialog = within(screen.getByRole('dialog', { name: 'Rostaroo' }))
+    await user.click(dialog.getByRole('button', { name: 'Try roster demo' }))
+    await user.click(dialog.getByRole('button', { name: 'Publish roster' }))
+    expect(dialog.getByRole('status').textContent).toContain('Roster published')
+    await user.click(dialog.getByRole('button', { name: 'Close' }))
+    await waitFor(() => expect(document.activeElement).toBe(card))
+
+    await user.click(card)
+    dialog = within(screen.getByRole('dialog', { name: 'Rostaroo' }))
+    await user.click(dialog.getByRole('button', { name: 'Try roster demo' }))
+    expect(dialog.getByRole('status').textContent).toContain('Draft')
+    expect(dialog.getByRole('button', { name: 'Add draft shift' })).toBeTruthy()
+  })
+
   it('filters projects to implementation evidence and restores all projects', async () => {
     const user = userEvent.setup()
     render(<App />)

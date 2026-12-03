@@ -25,13 +25,23 @@ The eventual GitHub Pages target is `https://doyosogo.github.io/interactive_port
 
 ## Content and artwork
 
-Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo’s documented walkthrough runs locally. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
+Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo includes a browser-only roster demonstration and documents a separate full-stack walkthrough. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
 
 ## PAWTEL booking demo
 
 Open [PAWTEL in the local preview](http://127.0.0.1:5173/interactive_portfolio/#project-pawtel) and choose **Try booking demo**. In **Owner preview**, choose a check-in of today (UTC) or later and a check-out three days afterwards. Review the **$171.77 AUD** total and submit. Switch to **Host preview** and accept or decline. Acceptance ends the simulation at **Awaiting payment**.
 
 The listing, pet and roles are fictional. The demo holds its state in memory and makes no application API calls. **Reset demo** clears both dates and the request, restores Owner preview and focuses the demo heading. Hiding the demo, closing PAWTEL, navigating to another case study or reloading discards the session. See the [PAWTEL evidence and scope](docs/PROJECT_EVIDENCE.md#in-portfolio-booking-demonstration).
+
+## Rostaroo roster demo
+
+Open [Rostaroo in the local preview](http://127.0.0.1:5173/interactive_portfolio/#project-rostaroo) and choose **Try roster demo**. Manager preview opens the fictional Paperbark Corner Café roster for **7–13 December 2026** in Adelaide time.
+
+1. In **Employee preview**, check that the draft shifts are hidden. Return to **Manager preview** and add Ada’s suggested Monday shift from **10:00 to 12:00**. It starts exactly when her existing shift ends.
+2. Try an overlapping shift to see a blocking error. For an advisory warning, try Ada from **12:00 to 13:00** on Monday. Review and acknowledge the warning before publishing, or remove the assignment.
+3. Publish and switch to **Employee preview**. Use **View employee** to see each person’s own published shifts.
+
+The demo stops at first publication. The full Rostaroo application handles later changes through recorded amendments. **Reset demo** restores the example draft, Manager preview, default form and employee selection. Hiding the demo, closing Rostaroo, changing case studies or refreshing discards the session. See the [Rostaroo evidence and scope](docs/PROJECT_EVIDENCE.md#in-portfolio-roster-demonstration).
 
 ## Tools catalogue
 
@@ -41,6 +51,6 @@ Edit catalogue records in `src/tools.ts` and record the basis for project links 
 
 ## Review a production build
 
-Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4185 --strictPort` and open [the production preview](http://127.0.0.1:4185/interactive_portfolio/).
+Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4186 --strictPort` and open [the production preview](http://127.0.0.1:4186/interactive_portfolio/).
 
 In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check the direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner and GymQuest’s progression rules, then select All projects to restore the full collection. In Tools, open an Anivue case study from AniList API and check that closing restores focus. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.

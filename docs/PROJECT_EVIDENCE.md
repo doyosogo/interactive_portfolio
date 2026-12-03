@@ -59,6 +59,23 @@ The files below were copied unchanged from the reviewed commit’s `docs/screens
 
 Recheck public URLs and project scope before release. No screenshot gaps block these case studies. The gallery images illustrate application interfaces and synthetic scenarios. Transactional behaviour is supported by source and test evidence.
 
+### In-portfolio roster demonstration
+
+Milestone 6 reviewed Rostaroo’s committed `4dea60403ea97b4d1ec77d66f7b124e24f829600`. The isolated portfolio model and interface are in `src/demos/rostarooRoster.ts` and `src/demos/RostarooRosterDemo.tsx`.
+
+| Rule | Committed Rostaroo evidence |
+| --- | --- |
+| Week and assignment boundaries | `backend/app/api/roster_schemas.py`, `backend/app/api/availability_schemas.py` and `backend/app/models/rosters.py` use a Monday-based week and same-day minute ranges. End must be after start. Midnight at the end of a shift is 24:00. |
+| Blocking conflicts | `backend/app/models/rosters.py` uses half-open ranges for the same employee and date, so adjacent assignments are valid. `backend/app/api/rosters.py` and `backend/app/services/scheduling.py` block approved time off. |
+| Warnings and publication | `backend/app/services/roster_availability.py` treats ordinary unavailability and outside-hours assignments as warnings. `backend/app/api/rosters.py` requires a nonempty draft and acknowledgement when warnings are present. `frontend/src/Roster.tsx` shows the review and publication workflow. |
+| Employee visibility and revisions | `backend/app/api/schedules.py` and `frontend/src/MyShifts.tsx` show only the signed-in employee’s published assignments. `backend/app/api/amendments.py` and `frontend/src/RosterAmendments.tsx` handle separate amendments to published rosters. `backend/tests/test_rosters.py` covers conflicts, warning acknowledgement, publication and personal visibility. |
+
+Paperbark Corner Café and its staff are fictional. The sample week is 7–13 December 2026. Ada is a barista, Leo works the floor and Nia works in the kitchen. Their per-day availability and Ada’s Wednesday time off are fixed fixtures. Day keys and local minutes represent Adelaide wall-clock time without converting through the visitor’s timezone.
+
+The demo supports adding and removing draft shifts and stops at first publication. Draft changes clear warning acknowledgement so the current roster can be reviewed. The employee selector changes whose published assignments are visible. Account permissions, concurrent edits, server-side approval, recorded amendments and award or payroll rules are outside the demo. Unsaved form inputs reset when leaving Manager preview. Reset restores the original draft, role, employee selection and form defaults. Hiding, closing, leaving the case study or refreshing discards the session.
+
+Component and reducer tests cover adjacent assignments, invalid times, overlaps, approved time off, warnings, publication, employee visibility, reset and reopening. The original application and tests were inspected through committed source. Headless Chrome exercised the published journey at 1440px, 390px and 320px, including keyboard input, warnings, focus and modal scrolling. The check used viewport and touch emulation, and changed native selects through their DOM events. The browser observed only static portfolio HTTP requests.
+
 ## Anivue
 
 - Repository and revision — [public source](https://github.com/doyosogo/Anivue/tree/be63a5c0db904d683977928ee41f04b4f3079056), `be63a5c0db904d683977928ee41f04b4f3079056`. Local committed source matched the public default-branch revision.

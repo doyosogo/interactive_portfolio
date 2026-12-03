@@ -6,7 +6,7 @@ The portfolio now includes four project case studies, evidence-backed Skills and
 
 PAWTEL now includes an in-portfolio browser demo for date and price review, request submission and a host decision. The public frontend showcase remains available for the wider synthetic workflow.
 
-- For a future Rostaroo demonstration, consider the draft-to-published roster or consent-and-approval flow.
+Rostaroo now includes a first-publication demo covering draft assignment, availability review and the employee’s published schedule. Recorded amendments and consent-and-approval flows remain possible future extensions.
 - For GymQuest, start with bundled, redistributable sample exercises to exercise planning, logging and quest progress. If live search is useful later, assess a separate service that holds credentials server-side. Vite client variables are visible in browser code.
 - Start each demonstration with synthetic, resettable sample data.
 - Clearly label browser-only simulations and demonstrations connected to real APIs. PAWTEL’s existing external frontend showcase is a browser-only example.
@@ -14,6 +14,8 @@ PAWTEL now includes an in-portfolio browser demo for date and price review, requ
 - Keep demonstrations free to run and free of exposed credentials, real payments and personal-account requirements.
 
 ## Other future work
+
+- Keep the pirate-game projects and FinanceTracker on the backlog pending updated material from Victor.
 
 - Verify portfolio copy, project status and links, skills, tool associations and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
 - Develop draggable and minimisable project windows, animated sprites, wallpaper settings and optional discoveries.

@@ -1,21 +1,26 @@
 import { useState } from 'react'
 import { PawtelBookingDemo } from './PawtelBookingDemo'
 
-const demos = { 'pawtel-booking': PawtelBookingDemo }
+import { RostarooRosterDemo } from './RostarooRosterDemo'
+
+const demos = {
+  'pawtel-booking': { Demo: PawtelBookingDemo, subject: 'booking' },
+  'rostaroo-roster': { Demo: RostarooRosterDemo, subject: 'roster' },
+}
 export type ProjectDemoId = keyof typeof demos
 
 export function ProjectDemo({ id }: { id: ProjectDemoId }) {
   const [isOpen, setIsOpen] = useState(false)
-  const Demo = demos[id]
+  const { Demo, subject } = demos[id]
   return (
     <>
       <button
         type="button"
-        className="button primary booking-entry"
+        className="button primary demo-entry"
         aria-expanded={isOpen}
         aria-controls={isOpen ? 'case-demo' : undefined}
         onClick={() => setIsOpen(open => !open)}
-      >{isOpen ? 'Hide booking demo' : 'Try booking demo'}</button>
+      >{isOpen ? `Hide ${subject} demo` : `Try ${subject} demo`}</button>
       {isOpen && <Demo />}
     </>
   )

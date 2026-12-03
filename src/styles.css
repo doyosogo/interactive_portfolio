@@ -159,12 +159,12 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 .case-gallery img { border: var(--line); }
 .case-gallery figcaption { color: var(--muted); }
 
-.booking-entry, .booking-demo { margin-top: .75rem; }
-.booking-demo .title-bar h4 { font-family: var(--pixel); }
-.booking-demo-body { display: grid; gap: .85rem; padding: min(var(--space), 1rem); }
+.demo-entry, .booking-demo, .roster-demo { margin-top: .75rem; }
+:is(.booking-demo, .roster-demo) .title-bar h4 { font-family: var(--pixel); }
+.booking-demo-body, .roster-demo-body { display: grid; gap: .85rem; padding: min(var(--space), 1rem); }
 .booking-demo-body .status { margin: 0; }
 .booking-listing p + p { margin-top: .25rem; }
-.booking-controls { display: flex; flex-wrap: wrap; gap: .65rem; }
+.booking-controls, .roster-controls { display: flex; flex-wrap: wrap; gap: .65rem; }
 .booking-demo form { display: grid; gap: .85rem; justify-items: start; }
 .booking-demo form:empty { display: none; }
 .booking-dates { display: flex; flex-wrap: wrap; gap: .75rem; width: 100%; }
@@ -191,6 +191,37 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 .booking-review dd { margin: 0; text-align: right; }
 .booking-status { border-top: var(--line); padding-top: .55rem; }
 .booking-status strong { display: block; }
+
+#roster-demo-title { scroll-margin-top: .4rem; }
+.roster-demo-body .status { margin: 0; }
+.roster-demo-body h5, .roster-demo-body h6 { font: bold 1rem var(--pixel); margin: 0; }
+.roster-state, .roster-week, .roster-assignment { background: var(--desktop); border: var(--line); padding: .7rem; }
+.roster-state strong { margin-right: .4rem; }
+.roster-week, .roster-assignment { display: grid; gap: .6rem; overflow-wrap: anywhere; }
+.roster-week .roster-day ul { list-style: none; padding: 0; }
+.roster-day li { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .85rem; padding-block: .25rem; }
+.roster-day li .button { margin-left: auto; }
+.roster-day + .roster-day { border-top: var(--line); padding-top: .4rem; }
+.roster-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .5rem; }
+.roster-fields label, .roster-employee { display: grid; gap: .25rem; font-weight: 700; min-width: 0; }
+.roster-fields :is(input, select), .roster-employee select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: var(--line);
+  border-radius: 0;
+  padding: .35rem;
+  font: inherit;
+  font-weight: normal;
+  color: inherit;
+  background: var(--paper);
+}
+.roster-assignment .button, .roster-publish { justify-self: start; }
+.roster-ack { display: flex; gap: .55rem; align-items: baseline; padding-block: .45rem; }
+.roster-ack input { margin: 0; }
+.roster-warning, .roster-feedback.warning { color: #654300; }
+.roster-feedback.error { color: #8a2342; }
+.roster-feedback { border-top: var(--line); padding-top: .55rem; }
 
 .tool-filters {
   display: grid;
