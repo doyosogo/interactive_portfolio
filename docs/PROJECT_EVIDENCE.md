@@ -21,6 +21,23 @@ The files below were copied unchanged from the reviewed commit’s `docs/images/
 | `pawtel-listing.png` | Stay details and availability |
 | `pawtel-host-dashboard.png` | Host workspace |
 
+### In-portfolio booking demonstration
+
+Milestone 5 reviewed PAWTEL’s committed `d63d519d16c9eba8656a666ba9f572fa746f2b63` again. The portfolio implementation is in `src/demos/`.
+
+| Rule | Committed PAWTEL evidence |
+| --- | --- |
+| Booking dates | `backend/app/services/bookings.py` accepts check-ins from today in UTC and requires checkout strictly after check-in. `frontend/src/features/listings/search.ts` checks date-only strings and their ordering. The frontend showcase checks against local today. The portfolio uses the backend’s UTC rule. |
+| Price | `backend/app/services/pricing.py` and `backend/tests/test_pricing.py` use integer AUD cents, a per-night base plus any extra-pet charge and a 10% service fee rounded half up. One eligible pet in the demo means no extra-pet charge. |
+| Workflow | `backend/app/api/v1/bookings.py`, `backend/app/services/bookings.py` and `docs/booking-state-machine.md` describe owner submission to `REQUESTED` and host transitions to `DECLINED` or `AWAITING_PAYMENT`. Dates and totals are snapped at submission. `CONFIRMED` requires a separate payment success in the full application. |
+| Showcase | `frontend/src/showcase/adapter.ts` and `frontend/src/showcase/fixtures.ts` were reviewed for the synthetic owner/host journey and date-only quotes. The portfolio implements equivalent relevant rules with new fixtures. No PAWTEL source, fixtures or dependencies were copied. |
+
+Wattle Lane Garden Stay in Adelaide has a fictional $52.05 AUD nightly rate. Sam requests boarding for Biscuit, an eligible dog, and Alex is the host. The example uses a single stay request and stops after a host decision. The full application’s accounts, pet selection, availability and capacity checks, deadline, cancellation, checkout and webhook confirmation are outside this demo. No network, storage or payment integration is used by the demo.
+
+The demo captures today’s UTC date on entry and on Reset so the session has a stable date boundary. Reset returns to Owner preview with blank dates and no request. Hide, close, navigation away from PAWTEL and refresh discard the session. Reopening starts a new one. The existing PAWTEL project hash and dialog history are shared by the demo entry point.
+
+Component and reducer tests use a fixed clock and hand-calculated totals. They cover invalid dates, price changes, submission snapshots, both responses, blocked repeat actions, reset and opening and closing the containing case study. These tests exercise the portfolio simulation. PAWTEL’s separate application and test suite were reviewed through committed source. Headless Chrome exercised the native date controls, both host outcomes, reset and modal focus at desktop, 390px and 320px. During the browser checks, the HTTP traffic consisted of static portfolio requests, with no Fetch or XHR calls. Phone checks used viewport and touch emulation.
+
 ## Rostaroo
 
 - Repository and revision — [public source](https://github.com/doyosogo/rostaroo/tree/4dea60403ea97b4d1ec77d66f7b124e24f829600), `4dea60403ea97b4d1ec77d66f7b124e24f829600`.

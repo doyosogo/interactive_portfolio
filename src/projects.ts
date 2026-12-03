@@ -1,3 +1,5 @@
+import type { ProjectDemoId } from './demos/ProjectDemo'
+
 export const skills = {
   react: 'React',
   typescript: 'TypeScript',
@@ -36,6 +38,7 @@ type ProjectRecord = {
   galleryContext: string
   screenshots: readonly Screenshot[]
   source: string
+  demo?: ProjectDemoId
   showcase?: { url: string; description: string; label?: string }
 }
 
@@ -44,6 +47,7 @@ export const projectHash = (project: Project) => `#project-${project.id}`
 const projectRegistry = [
   {
     id: 'pawtel',
+    demo: 'pawtel-booking',
     name: 'PAWTEL',
     description: 'A pet-boarding marketplace for dog and cat owners and hosts.',
     status: 'Portfolio MVP with a live frontend showcase.',

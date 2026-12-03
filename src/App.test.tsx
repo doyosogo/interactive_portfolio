@@ -34,6 +34,25 @@ describe('portfolio projects', () => {
     expect(window.location.hash).toBe('#projects')
   })
 
+  it('opens the booking demo within PAWTEL and discards its state when the case study closes', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const card = screen.getByRole('link', { name: 'Explore PAWTEL' })
+    await user.click(card)
+    let dialog = screen.getByRole('dialog', { name: 'PAWTEL' })
+    await user.click(within(dialog).getByRole('button', { name: 'Try booking demo' }))
+    await user.click(within(dialog).getByRole('button', { name: 'Host preview' }))
+    expect(within(dialog).getByRole('button', { name: 'Host preview' }).getAttribute('aria-pressed')).toBe('true')
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
+    await waitFor(() => expect(document.activeElement).toBe(card))
+
+    await user.click(card)
+    dialog = screen.getByRole('dialog', { name: 'PAWTEL' })
+    await user.click(within(dialog).getByRole('button', { name: 'Try booking demo' }))
+    expect(within(dialog).getByRole('button', { name: 'Owner preview' }).getAttribute('aria-pressed')).toBe('true')
+    expect(within(dialog).getByRole('status').textContent).toContain('No request submitted')
+  })
+
   it('filters projects to implementation evidence and restores all projects', async () => {
     const user = userEvent.setup()
     render(<App />)

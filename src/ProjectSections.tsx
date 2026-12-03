@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'r
 import { artwork, publicAssetUrl } from './assets'
 import { projectHash, projects, skills, type Project, type SkillId } from './projects'
 import { ArtFigure, Window } from './windows'
+import { ProjectDemo } from './demos/ProjectDemo'
 import { ToolsCatalogue } from './ToolsCatalogue'
 
 const skillIds = Object.keys(skills) as SkillId[]
@@ -169,6 +170,7 @@ export function ProjectSections() {
                 {activeProject.contribution && <p className="project-contribution"><strong>My contribution</strong> {activeProject.contribution}</p>}
                 <p className="status">{activeProject.status}</p>
                 <ul className="tags">{activeProject.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
+                {activeProject.demo && <ProjectDemo key={activeProject.id} id={activeProject.demo} />}
               </section>
               <section aria-labelledby="case-functionality">
                 <h3 id="case-functionality">Functionality</h3>

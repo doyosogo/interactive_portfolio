@@ -27,6 +27,12 @@ The eventual GitHub Pages target is `https://doyosogo.github.io/interactive_port
 
 Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo’s documented walkthrough runs locally. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
 
+## PAWTEL booking demo
+
+Open [PAWTEL in the local preview](http://127.0.0.1:5173/interactive_portfolio/#project-pawtel) and choose **Try booking demo**. In **Owner preview**, choose a check-in of today (UTC) or later and a check-out three days afterwards. Review the **$171.77 AUD** total and submit. Switch to **Host preview** and accept or decline. Acceptance ends the simulation at **Awaiting payment**.
+
+The listing, pet and roles are fictional. The demo holds its state in memory and makes no application API calls. **Reset demo** clears both dates and the request, restores Owner preview and focuses the demo heading. Hiding the demo, closing PAWTEL, navigating to another case study or reloading discards the session. See the [PAWTEL evidence and scope](docs/PROJECT_EVIDENCE.md#in-portfolio-booking-demonstration).
+
 ## Tools catalogue
 
 The [Tools section](http://127.0.0.1:5173/interactive_portfolio/#tools) covers familiarity across projects, coursework, design and daily development. Search by name or alias, narrow by category and select a tool for details. Project links appear where the source supports the association. Tools filters are independent of Skills.
@@ -35,6 +41,6 @@ Edit catalogue records in `src/tools.ts` and record the basis for project links 
 
 ## Review a production build
 
-Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4184 --strictPort` and open [the production preview](http://127.0.0.1:4184/interactive_portfolio/).
+Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4185 --strictPort` and open [the production preview](http://127.0.0.1:4185/interactive_portfolio/).
 
 In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check the direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner and GymQuest’s progression rules, then select All projects to restore the full collection. In Tools, open an Anivue case study from AniList API and check that closing restores focus. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.
