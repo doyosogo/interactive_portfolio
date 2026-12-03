@@ -17,6 +17,19 @@ The portfolio is live on GitHub Pages for `doyosogo/interactive_portfolio`. [Pub
 
 The phone check used viewport emulation. The two demos exercised fictional browser state.
 
+## PDF companion publication
+
+| Item | Verified result |
+| --- | --- |
+| Published | 3 December 2026 UTC |
+| Revision | `271e8c16f3ff72ae87846e64beee0e5d22bd9900` |
+| CI | Passed for the published revision. [CI run](https://github.com/doyosogo/interactive_portfolio/actions/runs/47048774741) |
+| Pages | Build and deploy passed. [Deployment run](https://github.com/doyosogo/interactive_portfolio/actions/runs/47048869025) |
+| Download | The Contact link led to the [public PDF](https://doyosogo.github.io/interactive_portfolio/downloads/victor-godoy-portfolio.pdf). It returned HTTP 200 with `application/pdf`, a valid PDF signature and an exact byte match to the committed 3,512,604-byte file. |
+| Browser checks | Headless Chrome at 1440px and 390px opened all four case studies. PAWTEL reached Awaiting payment and Rostaroo displayed the published shift in Employee preview. Both retained state through minimise and restore. The [public print view](https://doyosogo.github.io/interactive_portfolio/?print=1) rendered all four sections and decoded their screenshots at both widths. |
+
+The mobile check used viewport emulation.
+
 ## Repository and runtime
 
 Keep the release on `main`, with Actions enabled and the official actions permitted by repository policy. GitHub’s public-repository Pages plan is sufficient for this site. The repository was verified public before the first release. Use Node.js 24 for release checks. It matches the engines in `package.json`; npm installs from `package-lock.json` using `npm ci`. The workflows use GitHub-hosted Ubuntu runners and GitHub’s built-in credentials. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
@@ -43,6 +56,7 @@ The first release used the existing Actions policies and environment protections
 - Open the returned URL in a fresh browser. Check the homepage, favicon, artwork and gallery screenshots. Confirm that application assets load under `/interactive_portfolio/assets/`.
 - Paste each fragment directly after the homepage URL and refresh. Check `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`.
 - Try both browser demos, minimise and restore one project, and check navigation, Skills, Tools and Oona at desktop and phone widths.
+- Follow **Download portfolio PDF** in Contact. Check the PDF response against the committed file and open `?print=1` to verify the print sections and images.
 - Check visitor-facing links and record the deployed commit and workflow run for future reference. Email, LinkedIn and CV links are pending, and character artwork uses the documented placeholders.
 
 ## Update or recover

@@ -29,6 +29,8 @@ The README now includes genuine production-build captures of the desktop, mobile
 
 The four-page selected-work companion uses the same project registry and verified content as the website. Download it from Contact or open `?print=1` beneath the portfolio base path. Regenerate and review it when featured content, images or links change. [Generation instructions](../README.md#downloadable-portfolio-companion)
 
+The PDF companion was published on 3 December 2026 UTC. The public download matched the committed file byte for byte, and the public print view rendered at desktop and mobile widths. [Publication record](DEPLOYMENT.md#pdf-companion-publication)
+
 ## Other future work
 
 - Keep the pirate-game projects and FinanceTracker on the backlog pending updated material from Victor.
