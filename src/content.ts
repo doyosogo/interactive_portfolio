@@ -13,19 +13,3 @@ export const about = [
 
 export const profile = ['Based in Adelaide', 'Brazilian', 'Design background']
 export const oonaIntroduction = "Hi, I'm Oona, Victor's Ragdoll and desktop supervisor."
-
-type Project = {
-  id: 'pawtel' | 'rostaroo'
-  name: string
-  description: string
-  stack: readonly string[]
-}
-
-const stack = ['React / TypeScript', 'FastAPI / Python', 'PostgreSQL']
-
-export const projects: readonly Project[] = [
-  { id: 'pawtel', name: 'PAWTEL', description: 'My take on a pet-boarding marketplace.', stack },
-  { id: 'rostaroo', name: 'Rostaroo', description: 'A tool I’m building to make staff rostering easier for hospitality managers.', stack },
-]
-
-export const skills = ['React', 'TypeScript', 'JavaScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQL', 'Git/GitHub', 'Docker', 'Interface design']

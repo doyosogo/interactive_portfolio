@@ -1,6 +1,17 @@
 # Later milestones
 
-- Audit PAWTEL and Rostaroo against their source projects before adding feature claims, screenshots, links or richer demos.
-- Verify the portfolio copy, skills, contact links and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
-- Develop draggable and minimisable project windows, skill-to-project filters, animated sprites, wallpaper settings and optional discoveries in later milestones.
+## Interactive project demonstrations
+
+Let visitors try a meaningful workflow from the portfolio without cloning either repository. Describe what the demonstration exercises before visitors start.
+
+- Use existing capabilities to choose scope. PAWTEL’s request and host-acceptance flow and Rostaroo’s draft-to-published roster or consent-and-approval flow are candidates.
+- Start each demonstration with synthetic, resettable sample data.
+- Clearly label browser-only simulations and demonstrations connected to real APIs. PAWTEL’s existing external frontend showcase is a browser-only example.
+- Assess any backend hosting separately from the GitHub Pages portfolio.
+- Keep demonstrations free to run and free of exposed credentials, real payments and personal-account requirements.
+
+## Other future work
+
+- Verify portfolio copy, project status and links, skills and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
+- Develop draggable and minimisable project windows, animated sprites, wallpaper settings and optional discoveries.
 - Configure GitHub Pages deployment after review and prepare a PDF companion later.

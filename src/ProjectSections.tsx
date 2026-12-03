@@ -1,0 +1,199 @@
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+import { artwork, publicAssetUrl } from './assets'
+import { projects, skills, type Project, type SkillId } from './projects'
+import { ArtFigure, Window } from './windows'
+
+const skillIds = Object.keys(skills) as SkillId[]
+const projectHash = (project: Project) => `#project-${project.id}`
+const projectFromLocation = () => projects.find(project => projectHash(project) === window.location.hash)
+
+export function ProjectSections() {
+  const [activeSkill, setActiveSkill] = useState<SkillId | null>(null)
+  const [activeProject, setActiveProject] = useState(projectFromLocation)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
+  const scrollArea = useRef<HTMLDivElement>(null)
+  const projectsHeading = useRef<HTMLHeadingElement>(null)
+  const allSkillsButton = useRef<HTMLButtonElement>(null)
+  const opener = useRef<{ link: HTMLAnchorElement; project: Project } | null>(null)
+  const previousProject = useRef<Project | undefined>(undefined)
+  const visibleProjects = activeSkill ? projects.filter(project => project.evidence[activeSkill]) : projects
+
+  useEffect(() => {
+    const syncProject = () => setActiveProject(projectFromLocation())
+    window.addEventListener('popstate', syncProject)
+    window.addEventListener('hashchange', syncProject)
+    return () => {
+      window.removeEventListener('popstate', syncProject)
+      window.removeEventListener('hashchange', syncProject)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    const modal = dialog.current
+    if (!modal) return
+
+    if (activeProject) {
+      if (!modal.open) modal.showModal()
+      if (scrollArea.current) scrollArea.current.scrollTop = 0
+      closeButton.current?.focus()
+    } else if (modal.open) {
+      modal.close()
+      const trigger = opener.current
+      const fallback = previousProject.current
+        ? document.querySelector<HTMLAnchorElement>(`#projects a[href="${projectHash(previousProject.current)}"]`)
+        : null
+      const target = trigger?.project === previousProject.current && trigger?.link.isConnected
+        ? trigger.link
+        : fallback ?? projectsHeading.current
+      // Fragment traversal can reset focus after popstate. Restore it after that step.
+      requestAnimationFrame(() => {
+        if (!modal.open && target?.isConnected) target.focus({ preventScroll: target === trigger?.link })
+      })
+      opener.current = null
+    }
+    previousProject.current = activeProject
+  }, [activeProject])
+
+  function openProject(event: MouseEvent<HTMLAnchorElement>, project: Project) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+    event.preventDefault()
+    opener.current = { link: event.currentTarget, project }
+    // Only entries created here have a known portfolio page immediately behind them.
+    const hash = projectHash(project)
+    window.history.pushState({ portfolioProject: hash }, '', hash)
+    setActiveProject(project)
+  }
+
+  function closeProject() {
+    if (window.history.state?.portfolioProject === window.location.hash) {
+      window.history.back()
+    } else {
+      window.history.replaceState(window.history.state, '', '#projects')
+      setActiveProject(undefined)
+    }
+  }
+
+  function clearSkill() {
+    setActiveSkill(null)
+    allSkillsButton.current?.focus()
+  }
+
+  return (
+    <>
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" ref={projectsHeading} tabIndex={-1}>Projects</h2>
+        {activeSkill && <p className="filter-summary">Showing projects for {skills[activeSkill]}.</p>}
+        <div className="project-grid">
+          {visibleProjects.map(project => (
+            <article key={project.id}>
+              <Window title={project.name} className={project.id} project>
+                <ArtFigure art={artwork[project.id]} label="Project illustration" />
+                <div className="project-info">
+                  <p>{project.description}</p>
+                  <ul className="tags">{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
+                  <p className="status">{project.status}</p>
+                  <a className="button case-study-link" href={projectHash(project)} onClick={event => openProject(event, project)}>
+                    Explore {project.name}
+                  </a>
+                </div>
+              </Window>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <p className="filter-summary">Select a skill to see where I’ve used it.</p>
+        <ul className="skills-grid">
+          <li><button type="button" className="button" ref={allSkillsButton} aria-pressed={!activeSkill} onClick={clearSkill}>All projects</button></li>
+          {skillIds.map(id => (
+            <li key={id}>
+              <button type="button" className="button" aria-pressed={activeSkill === id} onClick={() => setActiveSkill(id)}>
+                {skills[id]}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div aria-live="polite" aria-atomic="true">
+          {activeSkill && (
+            <div className="window skill-evidence">
+              <h3>{skills[activeSkill]} in practice</h3>
+              <ul>
+                {visibleProjects.map(project => (
+                  <li key={project.id}>
+                    <a href={projectHash(project)} onClick={event => openProject(event, project)}>{project.name} case study</a>
+                    <p>{project.evidence[activeSkill]}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <dialog
+        className={`window project-dialog ${activeProject?.id ?? ''}`}
+        aria-labelledby="case-study-title"
+        ref={dialog}
+        onCancel={event => {
+          event.preventDefault()
+          closeProject()
+        }}
+      >
+        {activeProject && (
+          <>
+            <div className="title-bar">
+              <span className="window-icon" aria-hidden="true" />
+              <h2 id="case-study-title">{activeProject.name}</h2>
+              <button type="button" className="button dialog-close" ref={closeButton} onClick={closeProject}>Close</button>
+            </div>
+            <div className="case-study-content" ref={scrollArea} tabIndex={0} role="region" aria-label="Case study content">
+              <section aria-labelledby="case-overview">
+                <h3 id="case-overview">Overview</h3>
+                <p>{activeProject.overview}</p>
+                <p className="status">{activeProject.status}</p>
+                <ul className="tags">{activeProject.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
+              </section>
+              <section aria-labelledby="case-functionality">
+                <h3 id="case-functionality">Functionality</h3>
+                <ul>{activeProject.functionality.map(item => <li key={item}>{item}</li>)}</ul>
+              </section>
+              <section aria-labelledby="case-engineering">
+                <h3 id="case-engineering">Engineering</h3>
+                <ul>{activeProject.engineering.map(item => <li key={item}>{item}</li>)}</ul>
+              </section>
+              <section aria-labelledby="case-gallery">
+                <h3 id="case-gallery">Gallery</h3>
+                <p>{activeProject.galleryContext}</p>
+                {activeProject.screenshots.length ? (
+                  <div className="case-gallery">
+                    {activeProject.screenshots.map(shot => (
+                      <figure key={shot.path}>
+                        <img src={publicAssetUrl(shot.path)} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" />
+                        <figcaption>{shot.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ) : <ArtFigure art={artwork[activeProject.id]} label="Project illustration" />}
+              </section>
+              <section aria-labelledby="case-source">
+                <h3 id="case-source">Source</h3>
+                <a className="button" href={activeProject.source}>{activeProject.name} on GitHub</a>
+              </section>
+              {activeProject.showcase && (
+                <section aria-labelledby="case-showcase">
+                  <h3 id="case-showcase">Frontend showcase</h3>
+                  <p>{activeProject.showcase.description}</p>
+                  <a className="button primary" href={activeProject.showcase.url}>Open {activeProject.name} showcase</a>
+                </section>
+              )}
+            </div>
+          </>
+        )}
+      </dialog>
+    </>
+  )
+}

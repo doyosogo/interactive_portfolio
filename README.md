@@ -1,10 +1,10 @@
 # Victor's pixel desktop
 
-Victor Godoy's software development portfolio. Milestone 1 is a local preview with a welcome window, two project previews, a skills list, an About collage and a GitHub contact link.
+Victor Godoy's software development portfolio. Milestone 2 adds shareable PAWTEL and Rostaroo case studies, genuine synthetic-data screenshots and skills linked to implementation evidence.
 
 ## Setup and preview
 
-Use Node 22.13 or newer within the Node 22 release line, or Node 24. Run the following from the repository root in a separate terminal tab so Terminal 2 stays free for Git.
+Use Node 22.13 or newer within the Node 22 release line, or Node 24. Use the existing Vite preview in Terminal 3. To start it on a fresh checkout, run the following from the repository root. Keep Terminal 2 free for Git.
 
 ```sh
 npm ci
@@ -17,6 +17,7 @@ Open [the local portfolio](http://127.0.0.1:5173/interactive_portfolio/). Use Ct
 | --- | --- |
 | `npm run dev` | Serve the development site. |
 | `npm run lint` | Run ESLint. |
+| `npm run test:run` | Run the Vitest and React Testing Library behaviour tests. |
 | `npm run build` | Check TypeScript and produce the static site in `dist/`. |
 | `npm run preview` | Serve an existing build locally at [the production preview URL](http://localhost:4173/interactive_portfolio/) when the default port is available. |
 
@@ -24,4 +25,10 @@ The eventual GitHub Pages target is `https://doyosogo.github.io/interactive_port
 
 ## Content and artwork
 
-Edit the copy and project records in `src/content.ts`. The character art, project thumbnails and Frankie illustration are original SVG placeholders. PAWTEL and Rostaroo have temporary demo availability notes. Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
+Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. The shared project links use `#project-pawtel` and `#project-rostaroo` and can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo’s documented walkthrough runs locally. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
+
+## Review a production build
+
+Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4182 --strictPort` and open [the production preview](http://127.0.0.1:4182/interactive_portfolio/).
+
+Check both direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner evidence, then select All projects to restore both cards. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.
