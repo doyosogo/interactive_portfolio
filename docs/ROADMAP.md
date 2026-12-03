@@ -13,10 +13,14 @@ Rostaroo now includes a first-publication demo covering draft assignment, availa
 - Assess any backend hosting separately from the GitHub Pages portfolio.
 - Keep demonstrations free to run and free of exposed credentials, real payments and personal-account requirements.
 
+## Pixel desktop windows
+
+Project windows now support desktop title-bar movement, button-based movement and minimise/restore. A minimised window retains its current demo until the project session ends. Narrow viewports centre the window. Oona reacts briefly when her introduction opens.
+
 ## Other future work
 
 - Keep the pirate-game projects and FinanceTracker on the backlog pending updated material from Victor.
 
 - Verify portfolio copy, project status and links, skills, tool associations and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
-- Develop draggable and minimisable project windows, animated sprites, wallpaper settings and optional discoveries.
+- Develop animated sprites, wallpaper settings and optional discoveries.
 - Configure GitHub Pages deployment after review and prepare a PDF companion later.

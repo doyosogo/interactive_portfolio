@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from './App'
@@ -70,6 +70,84 @@ describe('portfolio projects', () => {
     await user.click(dialog.getByRole('button', { name: 'Try roster demo' }))
     expect(dialog.getByRole('status').textContent).toContain('Draft')
     expect(dialog.getByRole('button', { name: 'Add draft shift' })).toBeTruthy()
+  })
+
+  it('keeps PAWTEL’s draft and submitted request when minimised without adding history entries', async () => {
+    window.history.replaceState(null, '', '#projects')
+    const user = userEvent.setup()
+    render(<App />)
+    const card = screen.getByRole('link', { name: 'Explore PAWTEL' })
+    await user.click(card)
+    const dialog = within(screen.getByRole('dialog', { name: 'PAWTEL' }))
+    const minimise = dialog.getByRole('button', { name: 'Minimise' })
+    const entryCount = window.history.length
+    await user.click(dialog.getByRole('button', { name: 'Try booking demo' }))
+    const checkIn = dialog.getByLabelText<HTMLInputElement>('Check-in')
+    const checkOut = dialog.getByLabelText<HTMLInputElement>('Check-out')
+    fireEvent.change(checkIn, { target: { value: '2099-04-03' } })
+    fireEvent.change(checkOut, { target: { value: '2099-04-06' } })
+
+    await user.click(minimise)
+    const taskbar = within(screen.getByRole('complementary', { name: 'Project taskbar' }))
+    const restore = taskbar.getByRole('button', { name: 'Restore' })
+    expect(taskbar.getByText('PAWTEL')).toBeTruthy()
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(restore)
+    expect(window.location.hash).toBe('#project-pawtel')
+    expect(window.history.length).toBe(entryCount)
+
+    await user.click(restore)
+    expect(document.activeElement).toBe(minimise)
+    expect(checkIn.value).toBe('2099-04-03')
+    expect(checkOut.value).toBe('2099-04-06')
+    await user.click(dialog.getByRole('button', { name: 'Submit request' }))
+    await user.click(minimise)
+    // Opening a link to the existing minimised project acts as Restore.
+    await user.click(card)
+    expect(dialog.getByRole('status').textContent).toContain('Waiting for the host')
+    expect(dialog.getByRole('group', { name: 'Submitted request' }).textContent).toContain('$171.77')
+    expect(window.history.length).toBe(entryCount)
+  })
+
+  it('preserves a Rostaroo assignment while minimised and resets it after taskbar Close', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const card = screen.getByRole('link', { name: 'Explore Rostaroo' })
+    await user.click(card)
+    let dialog = within(screen.getByRole('dialog', { name: 'Rostaroo' }))
+    await user.click(dialog.getByRole('button', { name: 'Try roster demo' }))
+    await user.click(dialog.getByRole('button', { name: 'Add draft shift' }))
+    await user.click(dialog.getByRole('button', { name: 'Minimise' }))
+    const taskbar = () => within(screen.getByRole('complementary', { name: 'Project taskbar' }))
+    await user.click(taskbar().getByRole('button', { name: 'Restore' }))
+    expect(dialog.getByRole('button', { name: /Remove Ada shift on Mon 7 Dec, 10:00–12:00/ })).toBeTruthy()
+
+    await user.click(dialog.getByRole('button', { name: 'Minimise' }))
+    await user.click(taskbar().getByRole('button', { name: 'Close' }))
+    await waitFor(() => expect(document.activeElement).toBe(card))
+    expect(screen.queryByRole('complementary', { name: 'Project taskbar' })).toBeNull()
+
+    await user.click(card)
+    dialog = within(screen.getByRole('dialog', { name: 'Rostaroo' }))
+    await user.click(dialog.getByRole('button', { name: 'Try roster demo' }))
+    expect(dialog.queryByRole('button', { name: /Remove Ada shift on Mon 7 Dec, 10:00–12:00/ })).toBeNull()
+  })
+
+  it('drops the minimised session when opening another project and opens history entries visibly', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('link', { name: 'Explore PAWTEL' }))
+    const dialog = within(screen.getByRole('dialog', { name: 'PAWTEL' }))
+    await user.click(dialog.getByRole('button', { name: 'Try booking demo' }))
+    await user.click(dialog.getByRole('button', { name: 'Minimise' }))
+    await user.click(screen.getByRole('link', { name: 'Explore Anivue' }))
+    expect(screen.getByRole('dialog', { name: 'Anivue' })).toBeTruthy()
+    expect(screen.queryByRole('complementary', { name: 'Project taskbar' })).toBeNull()
+    window.history.back()
+    await waitFor(() => expect(screen.getByRole('dialog', { name: 'PAWTEL' })).toBeTruthy())
+    expect(dialog.getByRole('button', { name: 'Try booking demo' })).toBeTruthy()
+    window.history.forward()
+    await waitFor(() => expect(screen.getByRole('dialog', { name: 'Anivue' })).toBeTruthy())
   })
 
   it('filters projects to implementation evidence and restores all projects', async () => {

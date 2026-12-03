@@ -27,6 +27,14 @@ The eventual GitHub Pages target is `https://doyosogo.github.io/interactive_port
 
 Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo includes a browser-only roster demonstration and documents a separate full-stack walkthrough. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
 
+## Project window controls
+
+Open a case study from Projects, Skills, Tools or a direct project link. On a wide desktop with a fine pointer, drag the title area. On wide layouts, **Move** reveals directional buttons and **Reset position**. Narrow layouts centre the window.
+
+**Minimise** releases the modal and focuses **Restore** in the taskbar above Projects. The project URL, form values, demo state and case-study scroll position stay with the window. **Restore** returns focus to **Minimise**. Selecting the same project link also restores it.
+
+**Close** from either location ends the session and follows project navigation. Selecting a different project, following a section link or leaving the project through browser history also discards the current session. Opening a direct project link, refreshing or returning through browser history opens a fresh visible window. **Hide demo** resets only the demo. Window movement, minimisation and restoration leave browser history unchanged.
+
 ## PAWTEL booking demo
 
 Open [PAWTEL in the local preview](http://127.0.0.1:5173/interactive_portfolio/#project-pawtel) and choose **Try booking demo**. In **Owner preview**, choose a check-in of today (UTC) or later and a check-out three days afterwards. Review the **$171.77 AUD** total and submit. Switch to **Host preview** and accept or decline. Acceptance ends the simulation at **Awaiting payment**.
@@ -51,6 +59,6 @@ Edit catalogue records in `src/tools.ts` and record the basis for project links 
 
 ## Review a production build
 
-Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4186 --strictPort` and open [the production preview](http://127.0.0.1:4186/interactive_portfolio/).
+Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4187 --strictPort` and open [the production preview](http://127.0.0.1:4187/interactive_portfolio/).
 
 In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check the direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner and GymQuest’s progression rules, then select All projects to restore the full collection. In Tools, open an Anivue case study from AniList API and check that closing restores focus. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.

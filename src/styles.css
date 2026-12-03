@@ -127,6 +127,11 @@ summary img { margin-right: .5rem; }
 summary span { max-width: calc(100% - 4rem); }
 summary small { display: block; color: var(--muted); font-size: .875rem; }
 details p { padding: .65rem; }
+.companion-panel details[open] summary img { animation: oona-hop 180ms steps(1, end); }
+@keyframes oona-hop {
+  0%, 80%, 100% { translate: 0 0; }
+  30%, 60% { translate: 0 -4px; }
+}
 footer { border-top: var(--line); padding-block: 1rem; font-size: .875rem; }
 
 button.button { color: inherit; font-size: inherit; line-height: inherit; cursor: pointer; }
@@ -139,18 +144,66 @@ button.button { color: inherit; font-size: inherit; line-height: inherit; cursor
 .skill-evidence li + li, .case-study-content ul:not(.tags) li + li { margin-top: .55rem; }
 .skill-evidence a { font-weight: 700; }
 .project-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   padding: 0;
   width: min(52rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
   color: var(--ink);
   overflow: hidden;
 }
-.project-dialog[open] { display: flex; flex-direction: column; }
+.project-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: window-open var(--motion) steps(3, end);
+}
+@keyframes window-open {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
 .project-dialog::backdrop { background: rgb(32 32 68 / .65); }
 body:has(.project-dialog[open]) { overflow: hidden; }
 .project-dialog .title-bar { flex: none; }
 .project-dialog .title-bar h2 { font-size: 1.2rem; margin: 0; }
-.dialog-close { margin-left: auto; }
+.project-title-bar, .window-actions { flex-wrap: wrap; }
+.window-drag-area, .window-actions { display: flex; align-items: center; gap: .5rem; }
+.window-drag-area { flex: 1 0 auto; align-self: stretch; max-width: 100%; min-height: 32px; }
+.window-drag-area .window-icon { flex: none; }
+.project-title-bar .button, .window-movement .button, .project-taskbar .button {
+  font-size: .875rem;
+  padding-inline: .6rem;
+}
+.window-move, .window-movement { display: none; }
+.project-taskbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  margin-block: clamp(2.75rem, 6vw, 5.25rem) 1.25rem;
+  padding: .6rem .75rem;
+  background: var(--lavender);
+  scroll-margin-block: 1rem;
+}
+.taskbar-label { font-family: var(--pixel); }
+@media (min-width: 960px) and (min-height: 560px) {
+  .project-dialog { max-height: 82dvh; translate: var(--window-x, 0px) var(--window-y, 0px); }
+  .window-move { display: inline-flex; }
+  .window-movement {
+    display: flex;
+    flex-wrap: wrap;
+    flex: none;
+    gap: .55rem;
+    padding: .55rem .75rem;
+    border-bottom: var(--line);
+    background: var(--desktop);
+  }
+}
+@media (min-width: 960px) and (min-height: 560px) and (pointer: fine) {
+  .window-drag-area { cursor: grab; touch-action: none; user-select: none; }
+  .window-drag-area:active { cursor: grabbing; }
+}
 .case-study-content { padding: var(--space); overflow: auto; overscroll-behavior: contain; }
 .case-study-content:focus-visible { outline-offset: -4px; }
 .case-study-content section + section { border-top: var(--line); padding-top: 1.25rem; margin-top: 1.25rem; }
@@ -306,4 +359,5 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --motion: 0ms; }
+  .project-dialog[open], .companion-panel details[open] summary img { animation: none; }
 }

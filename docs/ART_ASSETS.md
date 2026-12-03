@@ -14,3 +14,5 @@ The original SVGs under `public/assets/placeholders/` use integer-aligned shapes
 4. Run `npm run build` and preview it beneath `/interactive_portfolio/`. Check image loading, proportions, labels and framing at desktop and phone widths.
 
 Future animation frames must share the same canvas and consistent character positioning. Agree the exact frame counts and dimensions before artwork creation.
+
+Oona’s current opening reaction moves the existing seated illustration. Future walking or other pose-based animation would need approved sprite frames at the agreed canvas size.

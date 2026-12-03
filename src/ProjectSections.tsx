@@ -4,14 +4,31 @@ import { projectHash, projects, skills, type Project, type SkillId } from './pro
 import { ArtFigure, Window } from './windows'
 import { ProjectDemo } from './demos/ProjectDemo'
 import { ToolsCatalogue } from './ToolsCatalogue'
+import { ProjectWindowControls } from './ProjectWindowControls'
+import { useWindowMovement } from './useWindowMovement'
 
 const skillIds = Object.keys(skills) as SkillId[]
 const projectFromLocation = () => projects.find(project => projectHash(project) === window.location.hash)
 
+type ProjectWindow = { visibility: 'closed' } | { visibility: 'open' | 'minimised'; project: Project }
+const closedWindow = { visibility: 'closed' } as const
+
+function windowFromLocation(): ProjectWindow {
+  const project = projectFromLocation()
+  return project ? { visibility: 'open', project } : closedWindow
+}
+
 export function ProjectSections() {
   const [activeSkill, setActiveSkill] = useState<SkillId | null>(null)
-  const [activeProject, setActiveProject] = useState(projectFromLocation)
+  const [projectWindow, setProjectWindow] = useState(windowFromLocation)
+  const visibility = projectWindow.visibility
+  const activeProject = projectWindow.visibility !== 'closed' ? projectWindow.project : undefined
   const dialog = useRef<HTMLDialogElement>(null)
+  const minimiseButton = useRef<HTMLButtonElement>(null)
+  const restoreButton = useRef<HTMLButtonElement>(null)
+  const previousVisibility = useRef<ProjectWindow['visibility']>('closed')
+  const savedScroll = useRef(0)
+  const closingFromTaskbar = useRef(false)
   const closeButton = useRef<HTMLButtonElement>(null)
   const scrollArea = useRef<HTMLDivElement>(null)
   const projectsHeading = useRef<HTMLHeadingElement>(null)
@@ -24,7 +41,7 @@ export function ProjectSections() {
   const additionalProjects = visibleProjects.filter(project => project.additional)
 
   useEffect(() => {
-    const syncProject = () => setActiveProject(projectFromLocation())
+    const syncProject = () => setProjectWindow(windowFromLocation())
     window.addEventListener('popstate', syncProject)
     window.addEventListener('hashchange', syncProject)
     return () => {
@@ -37,44 +54,65 @@ export function ProjectSections() {
     const modal = dialog.current
     if (!modal) return
 
-    if (activeProject) {
+    const formerProject = previousProject.current
+    const formerVisibility = previousVisibility.current
+    const sameProject = formerProject === activeProject
+    if (activeProject && visibility === 'open') {
       const entry = window.history.state
       openerId.current = entry?.portfolioProject === projectHash(activeProject) ? entry.openerId : undefined
       if (!modal.open) modal.showModal()
-      if (scrollArea.current) scrollArea.current.scrollTop = 0
-      closeButton.current?.focus()
-    } else if (modal.open) {
+      const restoring = sameProject && formerVisibility === 'minimised'
+      if (scrollArea.current) scrollArea.current.scrollTop = restoring ? savedScroll.current : 0
+      const target = restoring ? minimiseButton.current : closeButton.current
+      target?.focus({ preventScroll: true })
+    } else if (visibility === 'minimised') {
+      savedScroll.current = scrollArea.current?.scrollTop ?? 0
       modal.close()
-      const trigger = openerId.current ? document.getElementById(openerId.current) : null
-      const fallback = previousProject.current
-        ? document.querySelector<HTMLAnchorElement>(`#projects a[href="${projectHash(previousProject.current)}"]`)
-        : null
-      const target = trigger ?? fallback ?? projectsHeading.current
-      // Fragment traversal can reset focus after popstate. Restore it after that step.
-      requestAnimationFrame(() => {
-        if (!modal.open && target?.isConnected) target.focus({ preventScroll: target === trigger })
-      })
+      restoreButton.current?.focus()
+    } else if (formerProject) {
+      if (modal.open) modal.close()
+      const restoreFocus = formerVisibility === 'open' || closingFromTaskbar.current
+      closingFromTaskbar.current = false
+      if (restoreFocus) {
+        const trigger = openerId.current ? document.getElementById(openerId.current) : null
+        const target = trigger
+          ?? document.getElementById(`card-project-${formerProject.id}`)
+          ?? projectsHeading.current
+        // Fragment traversal can reset focus after popstate.
+        requestAnimationFrame(() => {
+          if (!modal.open && target?.isConnected) target.focus({ preventScroll: target === trigger && formerVisibility === 'open' })
+        })
+      }
       openerId.current = undefined
     }
     previousProject.current = activeProject
-  }, [activeProject])
+    previousVisibility.current = visibility
+  }, [activeProject, visibility])
+
+  const movement = useWindowMovement(dialog, activeProject?.id, visibility === 'open')
 
   function openProject(event: MouseEvent<HTMLAnchorElement>, project: Project) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 
     event.preventDefault()
+    if (visibility === 'minimised' && activeProject === project) {
+      setProjectWindow({ visibility: 'open', project })
+      return
+    }
+    closingFromTaskbar.current = false
     // Only entries created here have a known portfolio page immediately behind them.
     const hash = projectHash(project)
     window.history.pushState({ portfolioProject: hash, openerId: event.currentTarget.id }, '', hash)
-    setActiveProject(project)
+    setProjectWindow({ visibility: 'open', project })
   }
 
   function closeProject() {
+    closingFromTaskbar.current = visibility === 'minimised'
     if (window.history.state?.portfolioProject === window.location.hash) {
       window.history.back()
     } else {
       window.history.replaceState(window.history.state, '', '#projects')
-      setActiveProject(undefined)
+      setProjectWindow(closedWindow)
     }
   }
 
@@ -103,6 +141,16 @@ export function ProjectSections() {
 
   return (
     <>
+      {visibility === 'minimised' && activeProject && (
+        <aside className="window project-taskbar" aria-label="Project taskbar">
+          <span className="taskbar-label"><strong>{activeProject.name}</strong> · Minimised</span>
+          <div className="window-actions">
+            <button type="button" className="button primary" ref={restoreButton}
+              onClick={() => setProjectWindow({ visibility: 'open', project: activeProject })}>Restore</button>
+            <button type="button" className="button" onClick={closeProject}>Close</button>
+          </div>
+        </aside>
+      )}
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading" ref={projectsHeading} tabIndex={-1}>Projects</h2>
         {activeSkill && <p className="filter-summary">Showing projects for {skills[activeSkill]}.</p>}
@@ -149,6 +197,7 @@ export function ProjectSections() {
 
       <dialog
         className={`window project-dialog ${activeProject?.id ?? ''}`}
+        data-visibility={visibility}
         aria-labelledby="case-study-title"
         ref={dialog}
         onCancel={event => {
@@ -158,11 +207,15 @@ export function ProjectSections() {
       >
         {activeProject && (
           <>
-            <div className="title-bar">
-              <span className="window-icon" aria-hidden="true" />
-              <h2 id="case-study-title">{activeProject.name}</h2>
-              <button type="button" className="button dialog-close" ref={closeButton} onClick={closeProject}>Close</button>
-            </div>
+            <ProjectWindowControls
+              key={activeProject.id}
+              name={activeProject.name}
+              closeButton={closeButton}
+              minimiseButton={minimiseButton}
+              onClose={closeProject}
+              onMinimise={() => setProjectWindow({ visibility: 'minimised', project: activeProject })}
+              movement={movement}
+            />
             <div className="case-study-content" ref={scrollArea} tabIndex={0} role="region" aria-label="Case study content">
               <section aria-labelledby="case-overview">
                 <h3 id="case-overview">Overview</h3>
