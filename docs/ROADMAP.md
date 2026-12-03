@@ -17,10 +17,14 @@ Rostaroo now includes a first-publication demo covering draft assignment, availa
 
 Project windows now support desktop title-bar movement, button-based movement and minimise/restore. A minimised window retains its current demo until the project session ends. Narrow viewports centre the window. Oona reacts briefly when her introduction opens.
 
+## GitHub Pages release
+
+The automatic CI workflow and manual Pages workflow are ready for review. The first hosted checks, repository Pages source selection and manual deployment are pending. Follow the [deployment runbook](DEPLOYMENT.md) before treating the planned URL as live.
+
 ## Other future work
 
 - Keep the pirate-game projects and FinanceTracker on the backlog pending updated material from Victor.
 
 - Verify portfolio copy, project status and links, skills, tool associations and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
 - Develop animated sprites, wallpaper settings and optional discoveries.
-- Configure GitHub Pages deployment after review and prepare a PDF companion later.
+- Prepare a PDF companion later.

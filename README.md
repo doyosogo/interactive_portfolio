@@ -21,7 +21,7 @@ Open [the local portfolio](http://127.0.0.1:5173/interactive_portfolio/). Use Ct
 | `npm run build` | Check TypeScript and produce the static site in `dist/`. |
 | `npm run preview` | Serve an existing build locally at [the production preview URL](http://localhost:4173/interactive_portfolio/) when the default port is available. |
 
-The eventual GitHub Pages target is `https://doyosogo.github.io/interactive_portfolio/`. Vite builds for the repository subpath. The public asset helper applies the same base to artwork URLs.
+The planned GitHub Pages URL is `https://doyosogo.github.io/interactive_portfolio/`. Vite and the public asset helper use the repository subpath. GitHub Actions checks pushes to `main` and pull requests on Node 24. A separate manual workflow publishes the production `dist/` artifact from `main` after review. See the [first-publication runbook](docs/DEPLOYMENT.md).
 
 ## Content and artwork
 
@@ -59,6 +59,6 @@ Edit catalogue records in `src/tools.ts` and record the basis for project links 
 
 ## Review a production build
 
-Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4187 --strictPort` and open [the production preview](http://127.0.0.1:4187/interactive_portfolio/).
+Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4188 --strictPort` and open [the production preview](http://127.0.0.1:4188/interactive_portfolio/).
 
 In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check the direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner and GymQuest’s progression rules, then select All projects to restore the full collection. In Tools, open an Anivue case study from AniList API and check that closing restores focus. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.
