@@ -25,10 +25,13 @@ The first GitHub Pages release succeeded and passed desktop and mobile-width smo
 
 The README now includes genuine production-build captures of the desktop, mobile, project demos, Tools and About. Use the [capture instructions](images/portfolio/README.md) to refresh affected images when the interface changes.
 
+## PDF portfolio companion
+
+The four-page selected-work companion uses the same project registry and verified content as the website. Download it from Contact or open `?print=1` beneath the portfolio base path. Regenerate and review it when featured content, images or links change. [Generation instructions](../README.md#downloadable-portfolio-companion)
+
 ## Other future work
 
 - Keep the pirate-game projects and FinanceTracker on the backlog pending updated material from Victor.
 
 - Verify portfolio copy, project status and links, skills, tool associations and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
 - Develop animated sprites, wallpaper settings and optional discoveries.
-- Prepare a PDF companion later.

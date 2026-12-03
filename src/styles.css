@@ -361,3 +361,5 @@ body:has(.project-dialog[open]) { overflow: hidden; }
   :root { --motion: 0ms; }
   .project-dialog[open], .companion-panel details[open] summary img { animation: none; }
 }
+
+.contact-panel { display: flex; flex-wrap: wrap; gap: .75rem; }

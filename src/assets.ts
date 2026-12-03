@@ -18,3 +18,5 @@ export const artwork = {
 } satisfies Record<string, Artwork>
 
 export const publicAssetUrl = (path: string) => import.meta.env.BASE_URL + path
+
+export const portfolioPdfUrl = publicAssetUrl('downloads/victor-godoy-portfolio.pdf')

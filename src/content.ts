@@ -1,3 +1,4 @@
+export const livePortfolio = 'https://doyosogo.github.io/interactive_portfolio/'
 export const github = 'https://github.com/doyosogo'
 
 export const welcome = {

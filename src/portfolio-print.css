@@ -1,0 +1,120 @@
+.pdf-document {
+  --pdf-ink: #202044;
+  --pdf-muted: #434364;
+  --pdf-violet: #ece9fa;
+  --pdf-rail: #6a5aaa;
+  width: min(210mm, 100%);
+  margin: 0 auto;
+  padding: 0;
+  color: var(--pdf-ink);
+  font: 11pt/1.45 system-ui, sans-serif;
+}
+.pdf-document a { color: #453388; font-weight: 650; text-underline-offset: .15em; }
+.pdf-document a:focus-visible, .pdf-toolbar button:focus-visible { outline: 2px solid #453388; outline-offset: 3px; }
+.pdf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem;
+  padding: 1rem;
+}
+.pdf-toolbar button {
+  background: var(--pdf-violet);
+  color: var(--pdf-ink);
+  border: 1px solid var(--pdf-ink);
+  padding: .45rem .75rem;
+  font: inherit;
+  cursor: pointer;
+}
+.pdf-sheet {
+  display: flex;
+  flex-direction: column;
+  min-height: 297mm;
+  padding: 14mm 16mm;
+  margin: 0 0 10mm;
+  background: white;
+}
+.pdf-running-head, .pdf-running-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  width: auto;
+  margin: 0;
+  color: var(--pdf-muted);
+  font: 9pt/1.4 ui-monospace, monospace;
+}
+.pdf-running-head { padding: 0 0 3mm; border-bottom: 2px solid var(--pdf-ink); }
+.pdf-running-foot { margin-top: auto; padding: 3mm 0 0; border-top: 1px solid var(--pdf-rail); }
+.pdf-sheet h1, .pdf-sheet h2, .pdf-sheet h3 { max-width: none; margin: 0; font-family: ui-monospace, monospace; }
+.pdf-sheet h1 { font-size: 37pt; letter-spacing: -.06em; }
+.pdf-sheet h2 { font-size: 17pt; }
+.pdf-sheet h3 { font-size: 13pt; }
+.pdf-sheet p { margin: 0; }
+.pdf-cover { margin: 8mm 0 6mm; padding: 7mm; background: var(--pdf-violet); border-left: 3mm solid var(--pdf-rail); }
+.pdf-cover .pdf-subtitle { margin: 1.5mm 0 4mm; color: var(--pdf-muted); font-weight: 650; }
+.pdf-cover .pdf-intro { font-weight: 600; margin-bottom: 2.5mm; }
+.pdf-links { display: flex; flex-wrap: wrap; gap: 1mm 5mm; font-size: 10pt; }
+.pdf-cover .pdf-links { margin-top: 4mm; }
+.pdf-overview h2 { margin: 0 0 2mm; }
+.pdf-overview > p { margin: 0 0 6mm; }
+.pdf-tools, .pdf-project-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5mm 6mm;
+  margin: 0 0 6mm;
+}
+.pdf-tools dt { font-weight: 700; }
+.pdf-tools dd { margin: 0; color: var(--pdf-muted); }
+.pdf-project-index { padding: 0; list-style: none; }
+.pdf-project-index li, .pdf-tools > div { border-top: 1px solid #d9d3ed; padding-top: 1.5mm; }
+.pdf-sheet .pdf-project-title { font-size: 29pt; margin: 8mm 0 2mm; }
+.pdf-lead { font-size: 14pt; font-weight: 600; }
+.pdf-sheet .pdf-stack { color: var(--pdf-muted); font-size: 10pt; margin: 2mm 0 3mm; }
+.pdf-project-image { display: block; margin: 6mm 0; text-align: left; break-inside: avoid; }
+.pdf-project-image img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 123mm;
+  margin: 0 auto;
+  border: 1px solid #d9d3ed;
+  image-rendering: auto;
+}
+.pdf-project-image figcaption { text-align: left; margin-top: 2mm; padding: 0; color: var(--pdf-muted); font: 9pt/1.35 system-ui, sans-serif; }
+.pdf-project-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-bottom: 6mm; }
+.pdf-project-notes section, .pdf-next { background: var(--pdf-violet); padding: 4mm; }
+.pdf-project-notes h3, .pdf-next h3 { margin: 0 0 2mm; }
+.pdf-additional {
+  display: grid;
+  gap: 6mm;
+  grid-template-columns: 1fr 1fr;
+  padding-block: 6mm;
+  border-bottom: 1px solid #d9d3ed;
+  break-inside: avoid;
+}
+.pdf-additional h3 { font-size: 19pt; margin: 0 0 2mm; }
+.pdf-additional .pdf-links { margin-top: 3mm; }
+.pdf-additional .pdf-project-image { margin: 0; align-self: center; }
+.pdf-additional .pdf-project-image img { width: 100%; max-height: none; }
+.pdf-next { margin: 7mm 0; }
+.pdf-next p { margin-bottom: 2mm; }
+
+@media screen and (max-width: 580px) {
+  .pdf-sheet { padding: 1.2rem; min-height: 0; }
+  .pdf-cover { padding: 1rem; }
+  .pdf-sheet h1 { font-size: 27pt; }
+  .pdf-tools, .pdf-project-index, .pdf-project-notes, .pdf-additional { grid-template-columns: 1fr; }
+  .pdf-project-image { width: 100%; }
+}
+
+@page { size: A4; margin: 14mm 16mm; }
+@media print {
+  html:has(.pdf-document), body:has(.pdf-document) { background: white; }
+  .pdf-toolbar { display: none; }
+  .pdf-document { width: 100%; margin: 0; print-color-adjust: exact; }
+  .pdf-sheet { min-height: 267mm; padding: 0; margin: 0; }
+  .pdf-sheet + .pdf-sheet { break-before: page; }
+}

@@ -1,4 +1,4 @@
-import { artwork } from './assets'
+import { artwork, portfolioPdfUrl } from './assets'
 import { about, github, oonaIntroduction, profile, welcome } from './content'
 import { ProjectSections } from './ProjectSections'
 import { ArtFigure, PixelArt, Window } from './windows'
@@ -65,7 +65,10 @@ export function App() {
 
         <section id="contact" aria-labelledby="contact-heading">
           <h2 id="contact-heading">Contact</h2>
-          <div className="contact-panel"><a className="button primary" href={github}>Victor on GitHub</a></div>
+          <div className="contact-panel">
+            <a className="button primary" href={github}>Victor on GitHub</a>
+            <a className="button" href={portfolioPdfUrl} download>Download portfolio PDF</a>
+          </div>
         </section>
       </main>
       <footer>Victor Godoy <span aria-hidden="true">/</span> Software developer</footer>

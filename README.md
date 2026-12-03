@@ -36,6 +36,7 @@ Open [the local portfolio](http://127.0.0.1:5173/interactive_portfolio/). Use Ct
 | `npm run lint` | Run ESLint. |
 | `npm run test:run` | Run the Vitest and React Testing Library behaviour tests. |
 | `npm run build` | Check TypeScript and produce the static site in `dist/`. |
+| `npm run portfolio:pdf` | Build the print view and refresh the downloadable selected-work PDF with installed headless Chrome. |
 | `npm run screenshots` | Build and refresh the README gallery using installed headless Chrome. |
 | `npm run preview` | Serve an existing build locally at [the production preview URL](http://localhost:4173/interactive_portfolio/) when the default port is available. |
 
@@ -44,6 +45,14 @@ The portfolio is live on [GitHub Pages](https://doyosogo.github.io/interactive_p
 ## Content and artwork
 
 Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo includes a browser-only roster demonstration and documents a separate full-stack walkthrough. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
+
+## Downloadable portfolio companion
+
+The [four-page selected-work PDF](public/downloads/victor-godoy-portfolio.pdf) is available from **Contact → Download portfolio PDF**. Preview the [print presentation in Terminal 3](http://127.0.0.1:5173/interactive_portfolio/?print=1). The presentation uses the same introduction, project registry, screenshots, skills and tools as the website.
+
+Run `npm run portfolio:pdf` from the repository root with dependencies and Google Chrome installed. The command builds from fresh source, uses a temporary browser profile and a separate loopback preview on port 4190, then writes the PDF to `public/downloads/victor-godoy-portfolio.pdf` and copies it into that build’s `dist/downloads/`. Ordinary production builds include the saved PDF. Use `CHROME_BIN` for a different Chrome executable or `PORTFOLIO_PDF_PORT` if the capture port is in use.
+
+Regenerate and review every page when the selected project copy, screenshots or links change. Check pagination and link destinations and include the regenerated PDF with the source changes.
 
 ## Project window controls
 

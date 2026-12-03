@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test:run": "vitest run",
-    "screenshots": "node scripts/capture-portfolio.mjs"
+    "screenshots": "node scripts/capture-portfolio.mjs",
+    "portfolio:pdf": "node scripts/generate-portfolio-pdf.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
