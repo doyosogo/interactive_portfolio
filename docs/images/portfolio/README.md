@@ -1,0 +1,44 @@
+# Portfolio screenshot gallery
+
+These images are genuine renders of the local production build served beneath `/interactive_portfolio/`. The gallery uses the site’s existing placeholders and fictional simulations.
+
+| Image | Framing and state |
+| --- | --- |
+| [01-home-desktop.png](01-home-desktop.png) | Desktop navigation and introduction with Frankie’s labelled placeholder artwork. |
+| [02-projects-desktop.png](02-projects-desktop.png) | Projects section with PAWTEL and Rostaroo first, then Anivue and GymQuest under Additional projects. |
+| [03-pawtel-demo.png](03-pawtel-demo.png) | Cropped case-study window with Host preview after a fictional three-night request was accepted. The $171.77 AUD quote and awaiting-payment status remain visible. |
+| [04-rostaroo-demo.png](04-rostaroo-demo.png) | Cropped case-study window with Manager preview after adding Ada’s Monday shift and publishing the sample roster. |
+| [05-tools-desktop.png](05-tools-desktop.png) | Tools controls filtered by React, with React Router selected and its three case-study links visible. |
+| [06-about-desktop.png](06-about-desktop.png) | Full About collage with Oona’s introduction open and the placeholder labels visible. |
+| [07-home-mobile.png](07-home-mobile.png) | Mobile navigation and introduction at 390px wide, with the welcome content stacked. |
+
+Desktop captures use a 1440 × 1080 viewport. The mobile capture uses 390 × 920. Images are cropped to their relevant rendered regions and saved as lossless PNGs at device scale 1. The script waits for fonts and visible artwork, emulates reduced motion and opens a fresh document for each capture.
+
+## Regenerate
+
+Use a supported Node version, installed project dependencies and an existing Google Chrome installation. From the repository root:
+
+```sh
+npm ci
+npm run screenshots
+```
+
+The capture command builds a fresh `dist/` and starts its own strict loopback preview on port 4189. Use `PORTFOLIO_CAPTURE_PORT` to select another free port, and `CHROME_BIN` to point to an installed Chrome executable if it is in a different location. Temporary files and the isolated Chrome profile are kept under the ignored `node_modules/` directory and removed at the end. Terminal 3’s dev server stays running. The script refreshes the seven images and the metadata below after it captures the whole set. Review the resulting images before committing them.
+
+PAWTEL’s check-in is seven days ahead of the capture’s UTC date, with checkout three days after check-in. Rostaroo uses its fixed fictional sample week. The screenshots depict browser simulations.
+
+<!-- capture-metadata:start -->
+Captured 2026-12-03 UTC from `8891b59fde3cfea206657d513f31e2c93bfd4045`.
+
+| File | Dimensions |
+| --- | --- |
+| `01-home-desktop.png` | 1440 × 682 px |
+| `02-projects-desktop.png` | 1161 × 1147 px |
+| `03-pawtel-demo.png` | 874 × 571 px |
+| `04-rostaroo-demo.png` | 874 × 773 px |
+| `05-tools-desktop.png` | 1161 × 718 px |
+| `06-about-desktop.png` | 1161 × 758 px |
+| `07-home-mobile.png` | 390 × 838 px |
+
+Combined PNG size: 556,399 bytes.
+<!-- capture-metadata:end -->

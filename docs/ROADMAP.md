@@ -21,6 +21,10 @@ Project windows now support desktop title-bar movement, button-based movement an
 
 The automatic CI workflow and manual Pages workflow are ready for review. The first hosted checks, repository Pages source selection and manual deployment are pending. Follow the [deployment runbook](DEPLOYMENT.md) before treating the planned URL as live.
 
+## Portfolio gallery
+
+The README now includes genuine production-build captures of the desktop, mobile, project demos, Tools and About. Use the [capture instructions](images/portfolio/README.md) to refresh affected images when the interface changes.
+
 ## Other future work
 
 - Keep the pirate-game projects and FinanceTracker on the backlog pending updated material from Victor.

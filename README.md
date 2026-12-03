@@ -2,6 +2,23 @@
 
 Victor Godoy's software development portfolio. The portfolio includes shareable case studies for PAWTEL, Rostaroo, Anivue and GymQuest, evidence-backed Skills and a searchable Tools catalogue.
 
+## Screenshots
+
+[![Victor’s pixel desktop welcome window, introduction and Frankie’s labelled pixel-art placeholder](docs/images/portfolio/01-home-desktop.png)](docs/images/portfolio/01-home-desktop.png)
+
+| Projects | Tools catalogue |
+| --- | --- |
+| [![Project windows for PAWTEL, Rostaroo, Anivue and GymQuest](docs/images/portfolio/02-projects-desktop.png)](docs/images/portfolio/02-projects-desktop.png) | [![Tools search for React with React Router selected and links to project evidence](docs/images/portfolio/05-tools-desktop.png)](docs/images/portfolio/05-tools-desktop.png) |
+| Featured and additional projects | Tool search and linked project evidence |
+| **PAWTEL booking demo** | **Rostaroo roster demo** |
+| [![PAWTEL case-study window with a fictional three-night booking quote and awaiting-payment status](docs/images/portfolio/03-pawtel-demo.png)](docs/images/portfolio/03-pawtel-demo.png) | [![Rostaroo case-study window showing the published fictional café roster](docs/images/portfolio/04-rostaroo-demo.png)](docs/images/portfolio/04-rostaroo-demo.png) |
+| Fictional host acceptance and AUD pricing | Fictional roster after first publication |
+| **About and Oona** | **Mobile welcome** |
+| [![About collage with Victor’s labelled character placeholders and Oona’s introduction open](docs/images/portfolio/06-about-desktop.png)](docs/images/portfolio/06-about-desktop.png) | [![Responsive portfolio welcome window and navigation at 390 pixels wide](docs/images/portfolio/07-home-mobile.png)](docs/images/portfolio/07-home-mobile.png) |
+| About windows and Oona’s introduction | Responsive layout at 390px |
+
+The booking and roster images show fictional browser simulations. See the [capture record and regeneration instructions](docs/images/portfolio/README.md).
+
 ## Setup and preview
 
 Use Node 22.13 or newer within the Node 22 release line, or Node 24. Use the existing Vite preview in Terminal 3. To start it on a fresh checkout, run the following from the repository root. Keep Terminal 2 free for Git.
@@ -19,6 +36,7 @@ Open [the local portfolio](http://127.0.0.1:5173/interactive_portfolio/). Use Ct
 | `npm run lint` | Run ESLint. |
 | `npm run test:run` | Run the Vitest and React Testing Library behaviour tests. |
 | `npm run build` | Check TypeScript and produce the static site in `dist/`. |
+| `npm run screenshots` | Build and refresh the README gallery using installed headless Chrome. |
 | `npm run preview` | Serve an existing build locally at [the production preview URL](http://localhost:4173/interactive_portfolio/) when the default port is available. |
 
 The planned GitHub Pages URL is `https://doyosogo.github.io/interactive_portfolio/`. Vite and the public asset helper use the repository subpath. GitHub Actions checks pushes to `main` and pull requests on Node 24. A separate manual workflow publishes the production `dist/` artifact from `main` after review. See the [first-publication runbook](docs/DEPLOYMENT.md).

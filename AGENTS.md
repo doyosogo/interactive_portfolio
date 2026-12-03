@@ -9,3 +9,5 @@ Use project-local npm dependencies and retain the lockfile. Check Node compatibi
 Keep the visual identity original. Use lavender and blue, pale interiors, navy outlines, selective warm accents, stepped pixel artwork and hard offset shadows. Keep body copy readable, controls usable by keyboard and touch, and motion compatible with reduced-motion preferences. Use semantic HTML and ordinary anchors. Keep UK English copy in editable content modules and make only verified claims about Victor and his projects.
 
 Use the native artwork canvases in [ART_ASSETS.md](docs/ART_ASSETS.md) and keep provisional art labelled. Agree animation dimensions and frame counts with Victor before creating or requesting sprite sheets. Run lint, the TypeScript-checked build and relevant local preview checks before handoff.
+
+Refresh affected README screenshots when visible features or layouts change. Documentation-only edits do not require regenerating the gallery.
