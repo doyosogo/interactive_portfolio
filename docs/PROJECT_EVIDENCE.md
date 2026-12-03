@@ -41,3 +41,33 @@ The files below were copied unchanged from the reviewed commit’s `docs/screens
 | `employee-mobile-rota.webp` | Employee rota on mobile |
 
 Recheck public URLs and project scope before release. No screenshot gaps block these case studies. The gallery images illustrate application interfaces and synthetic scenarios. Transactional behaviour is supported by source and test evidence.
+
+## Anivue
+
+- Repository and revision — [public source](https://github.com/doyosogo/Anivue/tree/be63a5c0db904d683977928ee41f04b4f3079056), `be63a5c0db904d683977928ee41f04b4f3079056`. Local committed source matched the public default-branch revision.
+- Scope and contribution — `README.md`, `DEMO.md` and committed history support the discovery UI, catalogue integration, URL-driven search and browser-persisted lists. The project is a frontend prototype for anime discovery. Episode playback, accounts and payments are outside the implementation.
+- Catalogue and search — `src/services/anilist/client.ts` and `client.test.ts` support the typed GraphQL boundary and runtime response checks. `src/features/search/hooks/useAnimeSearch.ts`, `src/features/search/utils/searchUrlState.ts` and `searchUrlState.test.ts` support filter-aware query keys and shareable search state. `src/features/anime/pages/AnimeDetailsPage.tsx` and its tests support details and related content.
+- Interface and persistence — `src/components/anime/FeaturedHero.tsx` and `src/components/common/Modal.tsx` show Framer Motion and interface controls. `src/features/my-list/store/useMyListStore.ts` and `src/features/recently-viewed/store/useRecentlyViewedStore.ts` use separate persisted stores. `src/features/trailer/utils/trailerUtils.ts` restricts supported embeds.
+- Demo destination — `DEMO.md` identifies [Anivue’s live prototype](https://anivue.vercel.app/). A direct HTTPS request returned 200 with the expected prototype page title. The deployed AniList browsing flow and the sibling test suite were not run during this milestone.
+
+The Anivue gallery uses committed deployed-prototype captures from `docs/screenshots/`. The images were visually inspected and converted to lossless WebP at their original dimensions. The screenshots show AniList catalogue imagery and browser-local title selections.
+
+| Source filename | Portfolio asset |
+| --- | --- |
+| `homepage-desktop.png` | `anivue-home.webp` |
+| `anime-details.png` | `anivue-details.webp` |
+| `my-list.png` | `anivue-my-list.webp` |
+
+## GymQuest
+
+- Repository and revision — [public source](https://github.com/doyosogo/gymquest/tree/c82f581e4481b5de796d4010486d9767ef2358a2), `c82f581e4481b5de796d4010486d9767ef2358a2`. Local committed source matched the public default-branch revision.
+- Scope and contribution — `README.md` and the MVP commit describe the author’s workout tracker and game-style progression. `src/pages/CreateWorkout.jsx` and `src/pages/WorkoutLog.jsx` implement building and logging workouts. `src/pages/History.jsx`, `src/pages/PersonalRecords.jsx` and `src/pages/Dashboard.jsx` support history, records, charts and progress.
+- Engineering — `src/utils/storage.js` uses localStorage. `src/utils/questUtils.js` tracks weekly rewards and claims, and `src/utils/prUtils.js` tracks best weight and volume. `src/pages/Dashboard.jsx` uses Recharts and Framer Motion. The JavaScript page and utility implementations support the JavaScript association.
+- Demo limits — `src/utils/exerciseApi.js` uses ExerciseDB through RapidAPI with a Vite build-time credential. No credential was read or used and no working public demo was verified. The current flow is presented from source and screenshots. Future work should start with bundled sample exercises or a separately designed service with server-side credential handling.
+
+The GymQuest gallery uses the committed README captures in `screenshots/`, visually reviewed for identifying information and converted to lossless WebP at their original dimensions. The selected captures show the public workout builder and an anonymous dashboard.
+
+| Source filename | Portfolio asset |
+| --- | --- |
+| `02.Dashboard.png` | `gymquest-dashboard.webp` |
+| `03.Create.png` | `gymquest-create.webp` |

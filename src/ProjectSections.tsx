@@ -19,6 +19,9 @@ export function ProjectSections() {
   const previousProject = useRef<Project | undefined>(undefined)
   const visibleProjects = activeSkill ? projects.filter(project => project.evidence[activeSkill]) : projects
 
+  const featuredProjects = visibleProjects.filter(project => !project.additional)
+  const additionalProjects = visibleProjects.filter(project => project.additional)
+
   useEffect(() => {
     const syncProject = () => setActiveProject(projectFromLocation())
     window.addEventListener('popstate', syncProject)
@@ -79,28 +82,36 @@ export function ProjectSections() {
     allSkillsButton.current?.focus()
   }
 
+  function renderProjectCard(project: Project) {
+    return (
+      <article key={project.id}>
+        <Window title={project.name} className={project.id} heading={project.additional ? 'h4' : 'h3'}>
+          <ArtFigure art={artwork[project.id]} label="Project illustration" />
+          <div className="project-info">
+            <p>{project.description}</p>
+            <ul className="tags">{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
+            <p className="status">{project.status}</p>
+            <a id={`card-project-${project.id}`} className="button case-study-link" href={projectHash(project)} onClick={event => openProject(event, project)}>
+              Explore {project.name}
+            </a>
+          </div>
+        </Window>
+      </article>
+    )
+  }
+
   return (
     <>
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading" ref={projectsHeading} tabIndex={-1}>Projects</h2>
         {activeSkill && <p className="filter-summary">Showing projects for {skills[activeSkill]}.</p>}
-        <div className="project-grid">
-          {visibleProjects.map(project => (
-            <article key={project.id}>
-              <Window title={project.name} className={project.id} heading>
-                <ArtFigure art={artwork[project.id]} label="Project illustration" />
-                <div className="project-info">
-                  <p>{project.description}</p>
-                  <ul className="tags">{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
-                  <p className="status">{project.status}</p>
-                  <a id={`card-project-${project.id}`} className="button case-study-link" href={projectHash(project)} onClick={event => openProject(event, project)}>
-                    Explore {project.name}
-                  </a>
-                </div>
-              </Window>
-            </article>
-          ))}
-        </div>
+        {featuredProjects.length > 0 && <div className="project-grid">{featuredProjects.map(renderProjectCard)}</div>}
+        {additionalProjects.length > 0 && (
+          <section className="additional-projects" aria-labelledby="additional-projects-heading">
+            <h3 id="additional-projects-heading">Additional projects</h3>
+            <div className="project-grid">{additionalProjects.map(renderProjectCard)}</div>
+          </section>
+        )}
       </section>
 
       <section id="skills" aria-labelledby="skills-heading">
@@ -155,6 +166,7 @@ export function ProjectSections() {
               <section aria-labelledby="case-overview">
                 <h3 id="case-overview">Overview</h3>
                 <p>{activeProject.overview}</p>
+                {activeProject.contribution && <p className="project-contribution"><strong>My contribution</strong> {activeProject.contribution}</p>}
                 <p className="status">{activeProject.status}</p>
                 <ul className="tags">{activeProject.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
               </section>
@@ -186,9 +198,9 @@ export function ProjectSections() {
               </section>
               {activeProject.showcase && (
                 <section aria-labelledby="case-showcase">
-                  <h3 id="case-showcase">Frontend showcase</h3>
+                  <h3 id="case-showcase">{activeProject.showcase.label ?? 'Frontend showcase'}</h3>
                   <p>{activeProject.showcase.description}</p>
-                  <a className="button primary" href={activeProject.showcase.url}>Open {activeProject.name} showcase</a>
+                  <a className="button primary" href={activeProject.showcase.url}>Open {activeProject.name} {activeProject.showcase.label?.toLowerCase() ?? 'showcase'}</a>
                 </section>
               )}
             </div>

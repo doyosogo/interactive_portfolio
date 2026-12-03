@@ -21,12 +21,14 @@ type Screenshot = {
   caption: string
 }
 
-export type Project = {
-  id: 'pawtel' | 'rostaroo'
+type ProjectRecord = {
+  id: string
+  additional?: true
   name: string
   description: string
   status: string
   overview: string
+  contribution?: string
   functionality: readonly string[]
   engineering: readonly string[]
   stack: readonly string[]
@@ -34,12 +36,12 @@ export type Project = {
   galleryContext: string
   screenshots: readonly Screenshot[]
   source: string
-  showcase?: { url: string; description: string }
+  showcase?: { url: string; description: string; label?: string }
 }
 
 export const projectHash = (project: Project) => `#project-${project.id}`
 
-export const projects: readonly Project[] = [
+const projectRegistry = [
   {
     id: 'pawtel',
     name: 'PAWTEL',
@@ -114,4 +116,72 @@ export const projects: readonly Project[] = [
     ],
     source: 'https://github.com/doyosogo/rostaroo',
   },
-]
+  {
+    id: 'anivue',
+    additional: true,
+    name: 'Anivue',
+    description: 'An anime discovery prototype powered by the public AniList catalogue.',
+    status: 'Live frontend prototype.',
+    overview: 'Anivue gives anime fans a place to discover titles, look up details and keep a personal list in the current browser.',
+    contribution: 'I built the discovery and details interface, connected it to AniList, and implemented shareable search filters and browser-persisted lists.',
+    functionality: [
+      'Browse trending, popular and seasonal titles, then open details for synopses, characters and recommendations.',
+      'Search by title and refine results by genre, format, release status, season or year.',
+      'Save titles to My List, revisit recently viewed titles and watch supported official trailers. The prototype has no episode playback, accounts or payments.',
+    ],
+    engineering: [
+      'A typed GraphQL client checks AniList responses at the API boundary. TanStack Query caches catalogue requests using keys that account for the active search filters.',
+      'Search state is encoded in the URL so a filtered view can be shared or revisited. Zustand persists My List and recently viewed items separately in browser storage.',
+    ],
+    stack: ['React / TypeScript', 'AniList GraphQL', 'TanStack Query / Zustand'],
+    evidence: {
+      react: 'Reusable cards, catalogue rows and modal components serve the homepage and discovery routes.',
+      typescript: 'The AniList client checks incoming data and exposes typed catalogue results to the UI.',
+      git: 'The committed history tracks the progression from application implementation to the public showcase and screenshots.',
+      interfaceDesign: 'Catalogue rows, responsive search and distinct loading, empty and error states support discovery.',
+    },
+    galleryContext: 'Repository captures from the deployed prototype, showing catalogue artwork and metadata supplied by AniList.',
+    screenshots: [
+      { path: 'assets/projects/anivue-home.webp', width: 1150, height: 1574, alt: 'Anivue homepage with a featured title above the trending anime row', caption: 'Featured and trending titles' },
+      { path: 'assets/projects/anivue-details.webp', width: 1136, height: 1570, alt: 'Anime detail page with release metadata, synopsis, character cards and recommendations', caption: 'Anime details' },
+      { path: 'assets/projects/anivue-my-list.webp', width: 2376, height: 1568, alt: 'My List with four locally saved anime titles and sorting controls', caption: 'Browser-persisted My List' },
+    ],
+    source: 'https://github.com/doyosogo/Anivue',
+    showcase: { url: 'https://anivue.vercel.app/', label: 'Live prototype', description: 'Browse the public AniList catalogue, try a filtered search and save a title in this browser.' },
+  },
+  {
+    id: 'gymquest',
+    additional: true,
+    name: 'GymQuest',
+    description: 'A fitness tracker that turns logged workouts into quests and XP.',
+    status: 'Browser-based MVP with repository screenshots.',
+    overview: 'GymQuest is for people who want to record their training and see progress through game-style milestones.',
+    contribution: 'I built the workout planner and log, the progression rules, and the dashboard for reviewing training history and personal records.',
+    functionality: [
+      'Build a workout plan from exercise search and log sets, reps and weight.',
+      'Earn XP for completed workouts, track streaks and claim a weekly quest reward after meeting its target.',
+      'Review workout history, best weight and volume per exercise, and charts for recent XP and training volume.',
+    ],
+    engineering: [
+      'Workouts and progress stay in localStorage. Completing a workout calculates volume from the logged sets, reps and weight, then updates XP, history and records.',
+      'Weekly reward claims are tracked by week in the same browser. The exercise search integration currently needs a RapidAPI credential supplied to the frontend during setup.',
+    ],
+    stack: ['React / JavaScript', 'Recharts / Framer Motion', 'localStorage'],
+    evidence: {
+      react: 'React pages organise workout creation, logging, records and the progression dashboard.',
+      javascript: 'JavaScript utilities calculate weekly quest rewards and compare logged results with previous personal records.',
+      git: 'The initial MVP commit captures the implementation and its documented screenshots together.',
+      interfaceDesign: 'The dashboard places weekly quest progress, streaks and training charts alongside the workout workflows.',
+    },
+    galleryContext: 'Repository captures showing the workout builder and progress dashboard.',
+    screenshots: [
+      { path: 'assets/projects/gymquest-dashboard.webp', width: 804, height: 1566, alt: 'GymQuest dashboard with XP and level, a weekly training quest and bar charts for XP and training volume', caption: 'Quest progress and training charts' },
+      { path: 'assets/projects/gymquest-create.webp', width: 2876, height: 1566, alt: 'Workout builder with inputs for the workout name and exercise search', caption: 'Workout builder' },
+    ],
+    source: 'https://github.com/doyosogo/gymquest',
+  },
+] as const satisfies readonly ProjectRecord[]
+
+export type ProjectId = (typeof projectRegistry)[number]['id']
+export type Project = ProjectRecord & { id: ProjectId }
+export const projects: readonly Project[] = projectRegistry

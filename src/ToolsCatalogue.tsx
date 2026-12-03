@@ -63,7 +63,7 @@ export function ToolsCatalogue({ onOpenProject }: {
           const entries = results.filter(tool => tool.category === id)
           if (!entries.length) return null
           return (
-            <Window key={id} title={toolCategories[id]} heading className="tool-group">
+            <Window key={id} title={toolCategories[id]} heading="h3" className="tool-group">
               <ul className="tool-entries">
                 {entries.map(tool => {
                   const selected = selectedId === tool.id

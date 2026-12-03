@@ -1,6 +1,6 @@
 # Tools inventory
 
-The catalogue includes all 56 tools supplied by Victor and six additions supported by project evidence. Tool descriptions explain purpose. The detail panels add context where there is specific evidence or a user-confirmed use. Only PAWTEL and Rostaroo have case-study links.
+The Milestone 3 inventory included all 56 tools supplied by Victor and six additions supported by project evidence. Tool descriptions explain purpose. The detail panels add context where there is specific evidence or a user-confirmed use. Only PAWTEL and Rostaroo have case-study links.
 
 ## Basis for the supplied inventory
 
@@ -31,3 +31,16 @@ Reviewed the READMEs and direct dependency manifests at PAWTEL `d63d519d16c9eba8
 | Playwright | PAWTEL browser tests for the full-stack flow and static showcase. See `frontend/package.json`, `frontend/playwright.config.ts` and `frontend/playwright.showcase.config.ts`. |
 
 Jenkins has no project association. Planned hosting and transitive dependencies were excluded. The sibling applications were reviewed through committed files.
+
+## Milestone 4 expansion
+
+The Milestone 3 baseline above is retained as an audit record. Anivue and GymQuest add evidence for React, React Router, Tailwind CSS, Git/GitHub, Node.js, npm, Vite and ESLint. GymQuest additionally supports JavaScript and Recharts. Anivue additionally supports TypeScript, Zustand, TanStack Query, Vercel, Vitest, React Testing Library, jsdom and Prettier. HTML and CSS associations are scoped to the reviewed interface source.
+
+| New catalogue entry | Verified use |
+| --- | --- |
+| GraphQL and AniList API | Anivue’s query and response boundary in `src/services/anilist/client.ts` and search hook in `src/features/search/hooks/useAnimeSearch.ts`. |
+| Framer Motion and Lucide React | Anivue’s `src/components/anime/FeaturedHero.tsx` and `src/components/common/Modal.tsx` use both. GymQuest’s `src/pages/Dashboard.jsx` supports Framer Motion. GymQuest’s declared Lucide dependency was not linked to a project workflow. |
+| localStorage | Anivue’s `src/features/my-list/store/useMyListStore.ts` and GymQuest’s `src/utils/storage.js`. |
+| ExerciseDB via RapidAPI | GymQuest’s `src/utils/exerciseApi.js` calls the exercise catalogue. Local setup requires a credential and a public demo was not verified. |
+
+Review revisions and detailed source paths are recorded in [PROJECT_EVIDENCE.md](PROJECT_EVIDENCE.md). The catalogue derives its count from available records.

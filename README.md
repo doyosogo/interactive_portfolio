@@ -1,6 +1,6 @@
 # Victor's pixel desktop
 
-Victor Godoy's software development portfolio. The portfolio includes shareable PAWTEL and Rostaroo case studies, evidence-backed Skills and a searchable Tools catalogue.
+Victor Godoy's software development portfolio. The portfolio includes shareable case studies for PAWTEL, Rostaroo, Anivue and GymQuest, evidence-backed Skills and a searchable Tools catalogue.
 
 ## Setup and preview
 
@@ -25,7 +25,7 @@ The eventual GitHub Pages target is `https://doyosogo.github.io/interactive_port
 
 ## Content and artwork
 
-Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. The shared project links use `#project-pawtel` and `#project-rostaroo` and can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo’s documented walkthrough runs locally. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
+Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo’s documented walkthrough runs locally. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
 
 ## Tools catalogue
 
@@ -35,6 +35,6 @@ Edit catalogue records in `src/tools.ts` and record the basis for project links 
 
 ## Review a production build
 
-Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4183 --strictPort` and open [the production preview](http://127.0.0.1:4183/interactive_portfolio/).
+Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4184 --strictPort` and open [the production preview](http://127.0.0.1:4184/interactive_portfolio/).
 
-In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check both direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner evidence, then select All projects to restore both cards. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.
+In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check the direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner and GymQuest’s progression rules, then select All projects to restore the full collection. In Tools, open an Anivue case study from AniList API and check that closing restores focus. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.

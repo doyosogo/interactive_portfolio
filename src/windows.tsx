@@ -16,17 +16,17 @@ export function ArtFigure({ art, label }: { art: Art; label: string }) {
   )
 }
 
-export function Window({ title, children, className = '', heading = false }: {
+export function Window({ title, children, className = '', heading: Heading }: {
   title: string
   children: ReactNode
   className?: string
-  heading?: boolean
+  heading?: 'h3' | 'h4'
 }) {
   return (
     <div className={`window ${className}`}>
       <div className="title-bar">
         <span className="window-icon" aria-hidden="true" />
-        {heading ? <h3>{title}</h3> : <span>{title}</span>}
+        {Heading ? <Heading>{title}</Heading> : <span>{title}</span>}
         <span className="title-grip" aria-hidden="true" />
       </div>
       {children}

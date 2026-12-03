@@ -4,6 +4,7 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/react
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from './App'
+import { projectHash, projects } from './projects'
 
 describe('portfolio projects', () => {
   // jsdom has no modal lifecycle. Chrome checks focus and Escape separately.
@@ -15,20 +16,21 @@ describe('portfolio projects', () => {
 
   afterEach(cleanup)
 
-  it('opens a case study and returns to the previous section on Close', async () => {
+  it.each(projects)('opens $name from its card and restores focus on Close', async project => {
     window.history.replaceState(null, '', '#projects')
     const user = userEvent.setup()
     render(<App />)
 
-    const trigger = screen.getByRole('link', { name: 'Explore PAWTEL' })
+    const trigger = screen.getByRole('link', { name: `Explore ${project.name}` })
     await user.click(trigger)
-    const dialog = screen.getByRole('dialog', { name: 'PAWTEL' })
-    expect(window.location.hash).toBe('#project-pawtel')
+    const dialog = screen.getByRole('dialog', { name: project.name })
+    expect(window.location.hash).toBe(projectHash(project))
     expect(within(dialog).getByRole('heading', { name: 'Engineering' })).toBeTruthy()
-    expect(within(dialog).getByRole('link', { name: 'PAWTEL on GitHub' }).getAttribute('href')).toBe('https://github.com/doyosogo/Pawtel')
+    expect(within(dialog).getByRole('link', { name: `${project.name} on GitHub` }).getAttribute('href')).toBe(project.source)
 
     await user.click(within(dialog).getByRole('button', { name: 'Close' }))
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await waitFor(() => expect(document.activeElement).toBe(trigger))
+    expect(screen.queryByRole('dialog')).toBeNull()
     expect(window.location.hash).toBe('#projects')
   })
 
@@ -42,6 +44,14 @@ describe('portfolio projects', () => {
     expect(javascript.getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByRole('link', { name: 'PAWTEL case study' })).toBeTruthy()
     expect(screen.getByText(/Node.js runner coordinates/)).toBeTruthy()
+    const additional = within(screen.getByRole('region', { name: 'Additional projects' }))
+    expect(additional.getByRole('link', { name: 'Explore GymQuest' })).toBeTruthy()
+    expect(additional.queryByRole('link', { name: 'Explore Anivue' })).toBeNull()
+    const gymQuestLink = skills.getByRole('link', { name: 'GymQuest case study' })
+    await user.click(gymQuestLink)
+    const dialog = screen.getByRole('dialog', { name: 'GymQuest' })
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
+    await waitFor(() => expect(document.activeElement).toBe(gymQuestLink))
     expect(screen.queryByRole('link', { name: 'Explore Rostaroo' })).toBeNull()
 
     const all = screen.getByRole('button', { name: 'All projects' })
@@ -49,15 +59,16 @@ describe('portfolio projects', () => {
     expect(all.getAttribute('aria-pressed')).toBe('true')
     expect(javascript.getAttribute('aria-pressed')).toBe('false')
     expect(screen.getByRole('link', { name: 'Explore Rostaroo' })).toBeTruthy()
+    expect(additional.getByRole('link', { name: 'Explore Anivue' })).toBeTruthy()
     expect(screen.queryByRole('heading', { name: 'JavaScript in practice' })).toBeNull()
   })
 
-  it('opens a direct hash and closes within the portfolio', async () => {
-    window.history.replaceState(null, '', '#project-rostaroo')
+  it.each(projects)('opens a direct hash for $name and closes within the portfolio', async project => {
+    window.history.replaceState(null, '', projectHash(project))
     const user = userEvent.setup()
     render(<App />)
 
-    const dialog = screen.getByRole('dialog', { name: 'Rostaroo' })
+    const dialog = screen.getByRole('dialog', { name: project.name })
     expect(within(dialog).getByRole('heading', { name: 'Gallery' })).toBeTruthy()
     await user.click(within(dialog).getByRole('button', { name: 'Close' }))
     expect(screen.queryByRole('dialog')).toBeNull()
@@ -143,20 +154,24 @@ describe('tools catalogue', () => {
     expect(catalogue.getByRole('button', { name: 'PHP' }).getAttribute('aria-pressed')).toBe('false')
   })
 
-  it('opens a case study from tool evidence and returns to the same tool', async () => {
+  it.each([
+    ['React Router', 'PAWTEL', '#project-pawtel'],
+    ['AniList API', 'Anivue', '#project-anivue'],
+    ['Recharts', 'GymQuest', '#project-gymquest'],
+  ])('opens %s project evidence and restores focus to the link', async (tool, name, hash) => {
     window.history.replaceState(null, '', '/interactive_portfolio/#tools')
     const user = userEvent.setup()
     render(<App />)
     const catalogue = within(screen.getByRole('region', { name: 'Tools' }))
-    await user.click(catalogue.getByRole('button', { name: 'React Router' }))
-    const link = catalogue.getByRole('link', { name: 'PAWTEL case study' })
+    await user.click(catalogue.getByRole('button', { name: tool }))
+    const link = catalogue.getByRole('link', { name: `${name} case study` })
 
     await user.click(link)
-    const dialog = screen.getByRole('dialog', { name: 'PAWTEL' })
-    expect(window.location.hash).toBe('#project-pawtel')
+    const dialog = screen.getByRole('dialog', { name })
+    expect(window.location.hash).toBe(hash)
     await user.click(within(dialog).getByRole('button', { name: 'Close' }))
-    await waitFor(() => expect(window.location.hash).toBe('#tools'))
+    await waitFor(() => expect(document.activeElement).toBe(link))
+    expect(window.location.hash).toBe('#tools')
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(catalogue.getByRole('link', { name: 'PAWTEL case study' })).toBe(link)
   })
 })
