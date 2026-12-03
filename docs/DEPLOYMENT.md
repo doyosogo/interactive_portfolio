@@ -1,10 +1,25 @@
 # GitHub Pages deployment
 
-Target repository `doyosogo/interactive_portfolio`. Planned public URL `https://doyosogo.github.io/interactive_portfolio/`. Verify the live URL after the first successful deployment.
+The portfolio is live on GitHub Pages for `doyosogo/interactive_portfolio`. [Public portfolio](https://doyosogo.github.io/interactive_portfolio/)
+
+## First publication record
+
+| Item | Verified result |
+| --- | --- |
+| Published | 3 December 2026 UTC |
+| Revision | `18ad080474ac0f3eb9d93ea8adcf0f0cc2118823` |
+| CI | Passed for the published revision. [CI run](https://github.com/doyosogo/interactive_portfolio/actions/runs/47045438138) |
+| Pages | Both build and deploy passed. [Deployment run](https://github.com/doyosogo/interactive_portfolio/actions/runs/47046235461) |
+| Publishing source | GitHub Actions, confirmed through the authenticated Pages API |
+| Public verification | The homepage returned HTTP 200 and rendered at 1440px and 390px in headless Chrome. The JavaScript, stylesheet, favicon, artwork and all 11 case-study screenshots loaded. All four project hashes opened directly and after refresh. |
+| Interaction verification | PAWTEL submitted a fictional request and moved it to awaiting payment. Rostaroo added a draft shift, published and showed it in Employee preview. Both demos preserved state through minimise and restore. Skills filtering, Tools search and Oona’s disclosure passed. |
+| README gallery | All seven relative PNG paths from the committed README returned valid PNGs from GitHub. |
+
+The phone check used viewport emulation. The two demos exercised fictional browser state.
 
 ## Repository and runtime
 
-Keep the release on `main`, with Actions enabled and the official actions permitted by repository policy. GitHub’s public-repository Pages plan is sufficient for this site. Confirm the repository’s visibility and Pages eligibility before release. Use Node.js 24 for release checks. It matches the engines in `package.json`; npm installs from `package-lock.json` using `npm ci`. The workflows use GitHub-hosted Ubuntu runners and GitHub’s built-in credentials. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Keep the release on `main`, with Actions enabled and the official actions permitted by repository policy. GitHub’s public-repository Pages plan is sufficient for this site. The repository was verified public before the first release. Use Node.js 24 for release checks. It matches the engines in `package.json`; npm installs from `package-lock.json` using `npm ci`. The workflows use GitHub-hosted Ubuntu runners and GitHub’s built-in credentials. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 Vite’s production base is `/interactive_portfolio/`. The shared asset helper uses that base for artwork and screenshots. `npm run build` checks TypeScript and writes the static site to the ignored `dist/` directory. Project links use fragments on the homepage, so GitHub Pages serves the same HTML for all four case studies. Both interactive demos run in the visitor’s browser.
 
@@ -12,16 +27,16 @@ Vite’s production base is `/interactive_portfolio/`. The shared asset helper u
 
 **CI** runs for pushes to `main` and pull requests. It checks out the event revision, installs locked dependencies, then runs lint, tests and the production build. Its only repository permission is `contents: read`. Review the **checks** job in the pull request or the repository’s **Actions** tab.
 
-## First publication
+## Release procedure
 
 1. Review the changes and merge or push the approved revision to `main`. In **Actions → CI**, verify that the run for that revision passes.
-2. In the repository, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Confirm that repository policy permits the actions and that the `github-pages` environment, if already configured, allows deployments from `main`. [GitHub Pages settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+2. Confirm that **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**. Check that existing `github-pages` environment rules permit deployment from `main`. [GitHub Pages settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 3. Open **Actions → Deploy to GitHub Pages → Run workflow**, select **main**, and confirm **Run workflow**. The workflow must be present on the default branch for manual dispatch. [Running a workflow manually](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow)
 4. Open the new run and check both **build** and **deploy**. Complete any existing environment approval if GitHub requests it. Use the URL returned by the **Deploy to GitHub Pages** step and exposed on the `github-pages` environment. [GitHub Pages workflow model](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 The manual workflow accepts `refs/heads/main` only. It checks out the dispatch SHA so a subsequent push cannot change the revision being published. The build job has contents and Pages read access and rechecks lint, tests and TypeScript before uploading only `dist/`. Pages setup reads the existing settings. The dependent deploy job has `pages: write` and `id-token: write` for the deployment and its short-lived identity token. Deployments on the same ref are serialised, and an in-progress run can finish.
 
-Repository Pages source, Actions policy, default branch settings and environment protections still need confirmation in GitHub. The workflows were validated locally. Hosted CI, artifact upload and deployment need their first successful runs.
+The first release used the existing Actions policies and environment protections. Future dispatches follow the same repository rules.
 
 ## Verify the public release
 

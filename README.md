@@ -39,7 +39,7 @@ Open [the local portfolio](http://127.0.0.1:5173/interactive_portfolio/). Use Ct
 | `npm run screenshots` | Build and refresh the README gallery using installed headless Chrome. |
 | `npm run preview` | Serve an existing build locally at [the production preview URL](http://localhost:4173/interactive_portfolio/) when the default port is available. |
 
-The planned GitHub Pages URL is `https://doyosogo.github.io/interactive_portfolio/`. Vite and the public asset helper use the repository subpath. GitHub Actions checks pushes to `main` and pull requests on Node 24. A separate manual workflow publishes the production `dist/` artifact from `main` after review. See the [first-publication runbook](docs/DEPLOYMENT.md).
+The portfolio is live on [GitHub Pages](https://doyosogo.github.io/interactive_portfolio/). Vite and the public asset helper use the repository subpath. GitHub Actions checks pushes to `main` and pull requests on Node 24. A separate manual workflow publishes the production `dist/` artifact from `main` after review. See the [deployment record and runbook](docs/DEPLOYMENT.md).
 
 ## Content and artwork
 

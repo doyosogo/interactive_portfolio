@@ -19,7 +19,7 @@ Project windows now support desktop title-bar movement, button-based movement an
 
 ## GitHub Pages release
 
-The automatic CI workflow and manual Pages workflow are ready for review. The first hosted checks, repository Pages source selection and manual deployment are pending. Follow the [deployment runbook](DEPLOYMENT.md) before treating the planned URL as live.
+The first GitHub Pages release succeeded and passed desktop and mobile-width smoke checks. Automatic CI checks future changes, and releases are dispatched manually from reviewed `main` revisions. [Live portfolio](https://doyosogo.github.io/interactive_portfolio/) · [Deployment record and runbook](DEPLOYMENT.md)
 
 ## Portfolio gallery
 
