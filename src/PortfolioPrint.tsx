@@ -3,7 +3,7 @@ import { portfolioPdfUrl, publicAssetUrl } from './assets'
 import { about, github, livePortfolio, welcome } from './content'
 import { projectHash, projects, skills, type Project, type ProjectId } from './projects'
 import { toolCategories, tools, type ToolCategory } from './tools'
-import { rostarooPreview } from './rostarooCaptures'
+import { rostarooLogo, rostarooPreview } from './rostarooCaptures'
 import './portfolio-print.css'
 
 const representativeImage = {
@@ -34,7 +34,7 @@ function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="pdf-links">
       <a href={project.source} aria-label={`${project.name} source on GitHub`}>Source on GitHub</a>
-      <a href={livePortfolio + projectHash(project)}>{project.demo ? 'Try demo in case study' : 'Read case study'}</a>
+      <a href={livePortfolio + projectHash(project)}>{project.id === 'rostaroo' ? 'Case study and roster demo' : project.demo ? 'Try demo in case study' : 'Read case study'}</a>
       {project.showcase && <a href={project.showcase.url}>{project.showcase.label ?? 'Frontend showcase'}</a>}
     </div>
   )
@@ -103,8 +103,17 @@ export function PortfolioPrint() {
 
       {featured.map(project => (
         <Sheet key={project.id} chapter="Featured project">
-          <h2 className="pdf-project-title">{project.name}</h2>
-          <p className="pdf-lead">{project.description}</p>
+          <div className="pdf-project-heading">
+            <div>
+              <h2 className="pdf-project-title">{project.name}</h2>
+              <p className="pdf-lead">{project.description}</p>
+            </div>
+            {project.id === 'rostaroo' && (
+              <img className="pdf-project-logo" src={publicAssetUrl(rostarooLogo.path)}
+                width={rostarooLogo.width} height={rostarooLogo.height} alt="Rostaroo logo" />
+            )}
+          </div>
+          {project.id === 'rostaroo' && <p className="pdf-project-status">{project.status}</p>}
           <p className="pdf-stack">{project.stack.join(' · ')}</p>
           <ProjectLinks project={project} />
           <ProjectImage project={project} />
@@ -115,7 +124,7 @@ export function PortfolioPrint() {
             </section>
             <section>
               <h3>Engineering highlight</h3>
-              <p>{project.engineering[0]}</p>
+              <p>{project.printEngineering ?? project.engineering[0]}</p>
             </section>
           </div>
         </Sheet>
@@ -137,7 +146,7 @@ export function PortfolioPrint() {
         ))}
         <section className="pdf-next">
           <h3>Explore the interactive portfolio</h3>
-          <p>Open the full case studies to see more screenshots and try the PAWTEL and Rostaroo browser demos with fictional data.</p>
+          <p>Open the case studies for more screenshots and simplified browser demos with fictional data. The Rostaroo demo covers drafting and first publication.</p>
           <a href={livePortfolio}>Open the portfolio website</a>
         </section>
       </Sheet>

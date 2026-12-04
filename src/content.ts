@@ -9,7 +9,7 @@ export const welcome = {
 export const about = [
   "I've spent a good part of my life in front of a screen, from a Game Boy and my old Xbox to the desktop PC I've been upgrading, one part at a time, since 2013. I call it Frankie, short for Frankenstein. At this point, it's probably a Ship of Theseus situation.",
   "I've always liked taking things apart to understand how they work, then figuring out how to put them back together. That curiosity has followed me through hardware, graphic design and now software development. As long as I'm creating something and learning along the way, I'm happy to keep going.",
-  "These days, I put that energy into building useful applications. PAWTEL is my take on a pet-boarding marketplace, and Rostaroo is a tool I'm building to make staff rostering easier for hospitality managers. I enjoy bringing creativity and practical problem-solving together, and there's always something new I want to learn.",
+  "These days, I put that energy into building useful applications. PAWTEL is my take on a pet-boarding marketplace, and I built Rostaroo to help hospitality teams plan and share staff rosters. I enjoy bringing creativity and practical problem-solving together, and there's always something new I want to learn.",
 ]
 
 export const profile = ['Based in Adelaide', 'Brazilian', 'Design background']

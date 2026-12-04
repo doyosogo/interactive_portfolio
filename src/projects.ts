@@ -28,6 +28,7 @@ type ProjectRecord = {
   status: string
   headline?: string
   validation?: string
+  printEngineering?: string
   overview: string
   contribution?: string
   functionality: readonly string[]
@@ -88,6 +89,7 @@ const projectRegistry = [
     demo: 'rostaroo-roster',
     name: 'Rostaroo',
     headline: 'Smarter staff scheduling for Australian hospitality',
+    printEngineering: 'FastAPI scopes roster access by role and organisation. PostgreSQL blocks overlapping shifts, and a revision check catches stale approvals. An approved swap saves both assignments and their history in one transaction.',
     validation: 'Vitest covers frontend behaviour, and Pytest exercises the API against PostgreSQL. Separate browser scenarios and a responsive QA checklist cover real-browser workflows.',
     description: 'Smarter staff scheduling for Australian hospitality.',
     status: 'Completed full-stack portfolio MVP.',

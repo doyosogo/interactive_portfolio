@@ -70,6 +70,9 @@
 .pdf-project-index { padding: 0; list-style: none; }
 .pdf-project-index li, .pdf-tools > div { border-top: 1px solid #d9d3ed; padding-top: 1.5mm; }
 .pdf-sheet .pdf-project-title { font-size: 29pt; margin: 8mm 0 2mm; }
+.pdf-project-heading { display: flex; align-items: center; justify-content: space-between; gap: 4mm; }
+.pdf-project-logo { width: 20mm; flex: none; margin-top: 6mm; }
+.pdf-sheet .pdf-project-status { margin-top: 2mm; font-weight: 600; }
 .pdf-lead { font-size: 14pt; font-weight: 600; }
 .pdf-sheet .pdf-stack { color: var(--pdf-muted); font-size: 10pt; margin: 2mm 0 3mm; }
 .pdf-project-image { display: block; margin: 6mm 0; text-align: left; break-inside: avoid; }

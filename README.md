@@ -8,7 +8,7 @@ Victor Godoy's software development portfolio. The portfolio includes shareable 
 
 | Projects | Tools catalogue |
 | --- | --- |
-| [![Project windows for PAWTEL, Rostaroo, Anivue and GymQuest](docs/images/portfolio/02-projects-desktop.png)](docs/images/portfolio/02-projects-desktop.png) | [![Tools search for React with React Router selected and links to project evidence](docs/images/portfolio/05-tools-desktop.png)](docs/images/portfolio/05-tools-desktop.png) |
+| [![Project windows for PAWTEL, Rostaroo, Anivue and GymQuest, including Rostaroo’s premium dashboard and official logo](docs/images/portfolio/02-projects-desktop.png)](docs/images/portfolio/02-projects-desktop.png) | [![Tools search for React with React Router selected and links to project evidence](docs/images/portfolio/05-tools-desktop.png)](docs/images/portfolio/05-tools-desktop.png) |
 | Featured and additional projects | Tool search and linked project evidence |
 | **PAWTEL booking demo** | **Rostaroo roster demo** |
 | [![PAWTEL case-study window with a fictional three-night booking quote and awaiting-payment status](docs/images/portfolio/03-pawtel-demo.png)](docs/images/portfolio/03-pawtel-demo.png) | [![Rostaroo case-study window showing the published fictional café roster](docs/images/portfolio/04-rostaroo-demo.png)](docs/images/portfolio/04-rostaroo-demo.png) |
@@ -17,7 +17,7 @@ Victor Godoy's software development portfolio. The portfolio includes shareable 
 | [![About collage with Victor’s labelled character placeholders and Oona’s introduction open](docs/images/portfolio/06-about-desktop.png)](docs/images/portfolio/06-about-desktop.png) | [![Responsive portfolio welcome window and navigation at 390 pixels wide](docs/images/portfolio/07-home-mobile.png)](docs/images/portfolio/07-home-mobile.png) |
 | About windows and Oona’s introduction | Responsive layout at 390px |
 
-The booking and roster images show fictional browser simulations. See the [capture record and regeneration instructions](docs/images/portfolio/README.md).
+The booking and roster images show fictional browser simulations. The Rostaroo project card shows the full application’s Manager Dashboard with synthetic Banksia Café data. See the [capture record and regeneration instructions](docs/images/portfolio/README.md).
 
 ## Setup and preview
 
@@ -37,22 +37,24 @@ Open [the local portfolio](http://127.0.0.1:5173/interactive_portfolio/). Use Ct
 | `npm run test:run` | Run the Vitest and React Testing Library behaviour tests. |
 | `npm run build` | Check TypeScript and produce the static site in `dist/`. |
 | `npm run portfolio:pdf` | Build the print view and refresh the downloadable selected-work PDF with installed headless Chrome. |
-| `npm run screenshots` | Build and refresh the README gallery using installed headless Chrome. |
+| `npm run screenshots` | Build and refresh all or selected README captures using installed headless Chrome. |
 | `npm run preview` | Serve an existing build locally at [the production preview URL](http://localhost:4173/interactive_portfolio/) when the default port is available. |
 
 The portfolio is live on [GitHub Pages](https://doyosogo.github.io/interactive_portfolio/). Vite and the public asset helper use the repository subpath. GitHub Actions checks pushes to `main` and pull requests on Node 24. A separate manual workflow publishes the production `dist/` artifact from `main` after review. See the [deployment record and runbook](docs/DEPLOYMENT.md).
 
 ## Content and artwork
 
-Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Character art, project card illustrations and Frankie remain original SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo includes a browser-only roster demonstration and documents a separate full-stack walkthrough. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
+Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. Frankie, character art and the PAWTEL, Anivue and GymQuest card illustrations use labelled SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo presents a completed full-stack MVP for Australian hospitality, with the official logo, premium desktop and mobile application captures and a separate simplified browser roster demo. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
 
 ## Downloadable portfolio companion
 
-The [four-page selected-work PDF](public/downloads/victor-godoy-portfolio.pdf) is available from **Contact → Download portfolio PDF**. Preview the [print presentation in Terminal 3](http://127.0.0.1:5173/interactive_portfolio/?print=1). The presentation uses the same introduction, project registry, screenshots, skills and tools as the website.
+The [four-page selected-work PDF](public/downloads/victor-godoy-portfolio.pdf) is available from **Contact → Download portfolio PDF**. Preview the [print presentation in Terminal 3](http://127.0.0.1:5173/interactive_portfolio/?print=1). The presentation draws from the website’s introduction, project registry, skills and tools. Rostaroo’s page includes the official logo, one premium Manager Dashboard capture and a concise engineering summary.
 
 Run `npm run portfolio:pdf` from the repository root with dependencies and Google Chrome installed. The command builds from fresh source, uses a temporary browser profile and a separate loopback preview on port 4190, then writes the PDF to `public/downloads/victor-godoy-portfolio.pdf` and copies it into that build’s `dist/downloads/`. Ordinary production builds include the saved PDF. Use `CHROME_BIN` for a different Chrome executable or `PORTFOLIO_PDF_PORT` if the capture port is in use.
 
-Regenerate and review every page when the selected project copy, screenshots or links change. Check pagination and link destinations and include the regenerated PDF with the source changes.
+Regenerate and review every page when the selected project copy, screenshots or links change. Check pagination, selectable text and link destinations, then compare the PDF under `public/downloads/` with the copy in `dist/downloads/`.
+
+The unpublished Milestone 14 release candidate includes a four-page, 4,867,080-byte PDF and refreshed Projects, Rostaroo demo and About images. The other four README captures retain their original provenance. To reproduce the selective refresh, run `npm run screenshots -- 02-projects-desktop 04-rostaroo-demo 06-about-desktop`. [Capture record](docs/images/portfolio/README.md)
 
 ## Project window controls
 

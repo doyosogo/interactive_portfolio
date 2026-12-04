@@ -40,4 +40,6 @@ The PDF companion was published on 3 December 2026 UTC. The public download matc
 
 ## Milestone 14 release preparation
 
-After Victor reviews the Milestone 13 Rostaroo presentation, regenerate and review the PDF companion, refresh affected README captures and publish the reviewed portfolio. The existing portfolio capture script’s Rostaroo framing needs review for the taller case-study header.
+The unpublished Milestone 14 release candidate synchronises the four-page PDF (4,867,080 bytes) and the Projects, Rostaroo demo and About README captures with the approved case study. The other four captures retain their original files and provenance. [Generation instructions](../README.md#downloadable-portfolio-companion) · [Capture record](images/portfolio/README.md)
+
+The roster demo remains a local simulation of drafting and first publication. The application’s multiple availability intervals, missing-submission state and subsequent approval workflows remain outside that demo. The supplied Rostaroo test totals still await a dated validation record. Publication is pending review and explicit authorisation.

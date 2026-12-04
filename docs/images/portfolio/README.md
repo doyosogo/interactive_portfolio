@@ -5,7 +5,7 @@ These images are genuine renders of the local production build served beneath `/
 | Image | Framing and state |
 | --- | --- |
 | [01-home-desktop.png](01-home-desktop.png) | Desktop navigation and introduction with Frankie’s labelled placeholder artwork. |
-| [02-projects-desktop.png](02-projects-desktop.png) | Projects section with PAWTEL and Rostaroo first, then Anivue and GymQuest under Additional projects. |
+| [02-projects-desktop.png](02-projects-desktop.png) | Projects section with the official Rostaroo logo and premium Manager Dashboard preview, followed by Anivue and GymQuest under Additional projects. |
 | [03-pawtel-demo.png](03-pawtel-demo.png) | Cropped case-study window with Host preview after a fictional three-night request was accepted. The $171.77 AUD quote and awaiting-payment status remain visible. |
 | [04-rostaroo-demo.png](04-rostaroo-demo.png) | Cropped case-study window with Manager preview after adding Ada’s Monday shift and publishing the sample roster. |
 | [05-tools-desktop.png](05-tools-desktop.png) | Tools controls filtered by React, with React Router selected and its three case-study links visible. |
@@ -23,22 +23,24 @@ npm ci
 npm run screenshots
 ```
 
-The capture command builds a fresh `dist/` and starts its own strict loopback preview on port 4189. Use `PORTFOLIO_CAPTURE_PORT` to select another free port, and `CHROME_BIN` to point to an installed Chrome executable if it is in a different location. Temporary files and the isolated Chrome profile are kept under the ignored `node_modules/` directory and removed at the end. Terminal 3’s dev server stays running. The script refreshes the seven images and the metadata below after it captures the whole set. Review the resulting images before committing them.
+The capture command builds a fresh `dist/` and starts its own strict loopback preview on port 4189. Use `PORTFOLIO_CAPTURE_PORT` to select another free port, and `CHROME_BIN` to point to an installed Chrome executable if it is in a different location. Temporary files and the isolated Chrome profile are kept under the ignored `node_modules/` directory and removed at the end. Terminal 3’s dev server stays running. With no arguments, the script refreshes all seven images. To refresh just the Projects, Rostaroo demo and About captures, pass their filenames without the `.png` extension:
+
+```sh
+npm run screenshots -- 02-projects-desktop 04-rostaroo-demo 06-about-desktop
+```
+
+Only the selected images and their provenance rows are replaced. Review the resulting images before committing them.
 
 PAWTEL’s check-in is seven days ahead of the capture’s UTC date, with checkout three days after check-in. Rostaroo uses its fixed fictional sample week. The screenshots depict browser simulations.
 
 <!-- capture-metadata:start -->
-Captured 2026-12-03 UTC from `8891b59fde3cfea206657d513f31e2c93bfd4045`.
-
-| File | Dimensions |
-| --- | --- |
-| `01-home-desktop.png` | 1440 × 682 px |
-| `02-projects-desktop.png` | 1161 × 1147 px |
-| `03-pawtel-demo.png` | 874 × 571 px |
-| `04-rostaroo-demo.png` | 874 × 773 px |
-| `05-tools-desktop.png` | 1161 × 718 px |
-| `06-about-desktop.png` | 1161 × 758 px |
-| `07-home-mobile.png` | 390 × 838 px |
-
-Combined PNG size: 556,399 bytes.
+| File | Dimensions | Captured (UTC) | Portfolio source |
+| --- | --- | --- | --- |
+| `01-home-desktop.png` | 1440 × 682 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
+| `02-projects-desktop.png` | 1161 × 1410 px | 2026-12-04 | `6297ea0775795126ebec8cd24436edfffec0a4b1 (with local site changes)` |
+| `03-pawtel-demo.png` | 874 × 571 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
+| `04-rostaroo-demo.png` | 874 × 799 px | 2026-12-04 | `6297ea0775795126ebec8cd24436edfffec0a4b1 (with local site changes)` |
+| `05-tools-desktop.png` | 1161 × 718 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
+| `06-about-desktop.png` | 1161 × 758 px | 2026-12-04 | `6297ea0775795126ebec8cd24436edfffec0a4b1 (with local site changes)` |
+| `07-home-mobile.png` | 390 × 838 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
 <!-- capture-metadata:end -->

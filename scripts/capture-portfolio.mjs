@@ -49,7 +49,7 @@ async function serve(preview, url) {
   await Promise.race([stopped, ready()])
 }
 
-async function capture(chrome, url, scratch, capturedAt) {
+async function capture(chrome, url, scratch, capturedAt, selection) {
   const send = openProtocol(chrome)
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' })
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true })
@@ -166,42 +166,54 @@ async function capture(chrome, url, scratch, capturedAt) {
     await save(name, { left: dialog.left - 22, top: dialog.top - 20, right: dialog.right + 24, bottom: panel.bottom + 11 })
   }
 
-  await home('01-home-desktop', desktop)
-  await visit('02-projects-desktop')
-  await section('02-projects-desktop', '#projects')
-
-  await visit('03-pawtel-demo', desktop, '#project-pawtel')
-  await click(button('Try booking demo'), 'booking demo')
-  const utcDate = days => new Date(capturedAt + days * 86400000).toISOString().slice(0, 10)
-  await setInput('#booking-checkIn', utcDate(7))
-  await setInput('#booking-checkOut', utcDate(10))
-  await wait(`${select('.booking-review')}?.textContent.includes('$171.77')`, 'three-night AUD quote')
-  await click(button('Submit request'), 'submitted booking request')
-  await click(button('Host preview'), 'host preview')
-  await click(button('Accept request'), 'host acceptance')
-  await wait(`${select('.booking-status')}?.textContent.includes('Awaiting payment')`, 'awaiting-payment state')
-  await demo('03-pawtel-demo')
-
-  await visit('04-rostaroo-demo', desktop, '#project-rostaroo')
-  await click(button('Try roster demo'), 'roster demo')
-  await click(button('Add draft shift'), 'add Ada’s sample shift')
-  await wait(`${select('.roster-week')}?.textContent.includes('Ada · 10:00–12:00')`, 'Ada’s new assignment')
-  await click(button('Publish roster'), 'publish sample roster')
-  await wait(`${select('.roster-state')}?.textContent.includes('Published')`, 'published sample roster')
-  await demo('04-rostaroo-demo')
-
-  await visit('05-tools-desktop')
-  await setInput('#tools input[type="search"]', 'React')
-  await click(button('React Router', '#tools'), 'React Router catalogue entry')
-  await wait(`${select('#tool-detail-react-router')}?.querySelectorAll('a').length === 3`, 'React Router project links')
-  await section('05-tools-desktop', '#tools', { bottom: 5 })
-
-  await visit('06-about-desktop')
-  await click(select('.companion-panel summary'), 'Oona introduction')
-  await wait('document.querySelector(".companion-panel details").open', 'open Oona panel')
-  await section('06-about-desktop', '#about', { top: -5 })
-
-  await home('07-home-mobile', mobile)
+  const jobs = {
+    '01-home-desktop': name => home(name, desktop),
+    '02-projects-desktop': async name => {
+      await visit(name)
+      await section(name, '#projects')
+    },
+    '03-pawtel-demo': async name => {
+      await visit(name, desktop, '#project-pawtel')
+      await click(button('Try booking demo'), 'booking demo')
+      const utcDate = days => new Date(capturedAt + days * 86400000).toISOString().slice(0, 10)
+      await setInput('#booking-checkIn', utcDate(7))
+      await setInput('#booking-checkOut', utcDate(10))
+      await wait(`${select('.booking-review')}?.textContent.includes('$171.77')`, 'three-night AUD quote')
+      await click(button('Submit request'), 'submitted booking request')
+      await click(button('Host preview'), 'host preview')
+      await click(button('Accept request'), 'host acceptance')
+      await wait(`${select('.booking-status')}?.textContent.includes('Awaiting payment')`, 'awaiting-payment state')
+      await demo(name)
+    },
+    '04-rostaroo-demo': async name => {
+      await visit(name, desktop, '#project-rostaroo')
+      await click(button('Try roster demo'), 'roster demo')
+      await click(button('Add draft shift'), 'add Ada’s sample shift')
+      await wait(`${select('.roster-week')}?.textContent.includes('Ada · 10:00–12:00')`, 'Ada’s new assignment')
+      await click(button('Publish roster'), 'publish sample roster')
+      await wait(`${select('.roster-state')}?.textContent.includes('Published')`, 'published sample roster')
+      await demo(name)
+    },
+    '05-tools-desktop': async name => {
+      await visit(name)
+      await setInput('#tools input[type="search"]', 'React')
+      await click(button('React Router', '#tools'), 'React Router catalogue entry')
+      await wait(`${select('#tool-detail-react-router')}?.querySelectorAll('a').length === 3`, 'React Router project links')
+      await section(name, '#tools', { bottom: 5 })
+    },
+    '06-about-desktop': async name => {
+      await visit(name)
+      await click(select('.companion-panel summary'), 'Oona introduction')
+      await wait('document.querySelector(".companion-panel details").open', 'open Oona panel')
+      await section(name, '#about', { top: -5 })
+    },
+    '07-home-mobile': name => home(name, mobile),
+  }
+  const names = selection.length ? [...new Set(selection)] : Object.keys(jobs)
+  for (const name of names) {
+    assert(Object.hasOwn(jobs, name), `Unknown capture "${name}". Choose from: ${Object.keys(jobs).join(', ')}`)
+  }
+  for (const name of names) await jobs[name](name)
   return images
 }
 
@@ -212,8 +224,8 @@ async function main() {
   })
   const readmePath = join(gallery, 'README.md')
   const readme = await readFile(readmePath, 'utf8')
-  const metadata = /<!-- capture-metadata:start -->[\s\S]*?<!-- capture-metadata:end -->/
-  assert(metadata.test(readme), 'The gallery README needs its capture metadata markers.')
+  const metadata = readme.match(/<!-- capture-metadata:start -->[\s\S]*?<!-- capture-metadata:end -->/)?.[0]
+  assert(metadata, 'The gallery README needs its capture metadata markers.')
   const revision = sourceRevision()
   const scratch = await mkdtemp(join(root, 'node_modules', '.portfolio-capture-'))
   const children = []
@@ -251,24 +263,22 @@ async function main() {
     chrome.child.stderr.setEncoding('utf8')
     chrome.child.stderr.on('data', chunk => { chromeLog = (chromeLog + chunk).slice(-4000) })
     const capturedAt = Date.now()
-    const images = await capture(chrome, url, scratch, capturedAt).catch(error => {
+    const images = await capture(chrome, url, scratch, capturedAt, process.argv.slice(2)).catch(error => {
       if (chromeLog) console.error(chromeLog.trim())
       throw error
     })
     assert(!interrupted, 'Screenshot capture was interrupted.')
     const bytes = images.reduce((sum, image) => sum + image.bytes, 0)
-    const rows = images.map(({ filename, width, height }) => `| \`${filename}\` | ${width} × ${height} px |`)
-    const report = [
-      '<!-- capture-metadata:start -->',
-      `Captured ${new Date(capturedAt).toISOString().slice(0, 10)} UTC from \`${revision}\`.`,
-      '',
-      '| File | Dimensions |',
-      '| --- | --- |',
-      ...rows,
-      '',
-      `Combined PNG size: ${bytes.toLocaleString('en-AU')} bytes.`,
-      '<!-- capture-metadata:end -->',
-    ].join('\n')
+    const date = new Date(capturedAt).toISOString().slice(0, 10)
+    const rows = new Map(images.map(({ filename, width, height }) => [
+      filename, `| \`${filename}\` | ${width} × ${height} px | ${date} | \`${revision}\` |`,
+    ]))
+    const report = metadata.replace(/^\| `([^`]+\.png)` .*$/gm, (row, filename) => {
+      const updated = rows.get(filename)
+      rows.delete(filename)
+      return updated ?? row
+    })
+    assert.equal(rows.size, 0, 'Every refreshed capture needs an existing metadata row.')
     await writeFile(join(scratch, 'README.md'), readme.replace(metadata, report))
     for (const { filename } of images) await rename(join(scratch, filename), join(gallery, filename))
     await rename(join(scratch, 'README.md'), readmePath)
