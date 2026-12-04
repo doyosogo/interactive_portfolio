@@ -15,3 +15,7 @@ Candidates reviewed from committed local source or pinned public GitHub files. M
 For the overlapping pirate concepts, Sea of Treasure is the stronger gameplay candidate because the committed project documents a playable loop. Sunken Fortune is a better candidate for a narrower Phaser navigation case study. The available evidence does not establish that one is a direct successor to the other.
 
 Before preparing first-person copy for a fork or team project, establish which changes Victor authored and how to credit collaborators.
+
+## Featured project update
+
+Rostaroo’s Milestone 13 case study presents the completed hospitality scheduling MVP at reviewed revision `5a0f73c3228f5c31f4c7261cbd062b5e88cf3e88`. It includes the official logo, 13 desktop and 12 mobile application captures, and a separate simplified portfolio demo. [Source and validation evidence](PROJECT_EVIDENCE.md#rostaroo)

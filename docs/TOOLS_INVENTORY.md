@@ -44,3 +44,7 @@ The Milestone 3 baseline above is retained as an audit record. Anivue and GymQue
 | ExerciseDB via RapidAPI | GymQuest’s `src/utils/exerciseApi.js` calls the exercise catalogue. Local setup requires a credential and a public demo was not verified. |
 
 Review revisions and detailed source paths are recorded in [PROJECT_EVIDENCE.md](PROJECT_EVIDENCE.md). The catalogue derives its count from available records.
+
+## Milestone 13 Rostaroo review
+
+The premium revision `5a0f73c3228f5c31f4c7261cbd062b5e88cf3e88` confirms React, TypeScript, Vite, CSS and Tailwind usage in the frontend. `frontend/src/api.ts` and `backend/app/api/` support the REST API entry. The Python/FastAPI backend uses SQLAlchemy, Alembic and PostgreSQL 17, with Docker Compose for local database setup. Git history, GitHub and `.github/workflows/ci.yml` support delivery associations. The CI workflow and test files support npm, Vitest, Pytest, ESLint, Prettier and Ruff. `scripts/capture_portfolio.py` and `docs/demo-walkthrough.md` support Playwright for real Chromium workflow checks and captures. `README.md` documents full and production-only `npm audit` checks. The review found no committed Gitleaks or Jenkins workflow evidence for Rostaroo. See [project evidence](PROJECT_EVIDENCE.md#rostaroo).

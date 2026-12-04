@@ -72,6 +72,68 @@ describe('portfolio projects', () => {
     expect(dialog.getByRole('button', { name: 'Add draft shift' })).toBeTruthy()
   })
 
+  it('uses the premium Rostaroo preview and loads only the selected gallery collection', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const card = screen.getByRole('link', { name: 'Explore Rostaroo' })
+    const preview = within(card.closest('article')!)
+    expect(preview.getByRole('img', { name: 'Rostaroo logo' }).getAttribute('src')).toMatch(/rostaroo_logo\.png$/)
+    expect(preview.getByRole('img', { name: /manager dashboard/i }).getAttribute('src')).toMatch(/rostaroo\/desktop\//)
+    await user.click(card)
+
+    const dialog = within(screen.getByRole('dialog', { name: 'Rostaroo' }))
+    expect(dialog.getByText('Completed full-stack portfolio MVP.')).toBeTruthy()
+    expect(dialog.getByRole('button', { name: 'Desktop' }).getAttribute('aria-pressed')).toBe('true')
+    expect(dialog.getAllByRole('button', { name: /^Enlarge / })).toHaveLength(9)
+    expect(dialog.queryByRole('button', { name: 'Enlarge Sign in' })).toBeNull()
+
+    await user.click(dialog.getByRole('button', { name: 'Mobile' }))
+    const mobile = dialog.getAllByRole('button', { name: /^Enlarge / })
+    expect(mobile).toHaveLength(7)
+    expect(mobile[0].getAttribute('aria-label')).toBe('Enlarge My Shifts')
+    for (const thumbnail of mobile) {
+      const image = within(thumbnail).getByRole('img')
+      expect(image.getAttribute('src')).toMatch(/rostaroo\/mobile\//)
+      expect(image.getAttribute('width')).toBe('390')
+      expect(image.getAttribute('height')).toBe('844')
+      expect(image.getAttribute('loading')).toBe('lazy')
+    }
+    await user.click(dialog.getByRole('button', { name: /More screenshots/ }))
+    expect(dialog.getAllByRole('button', { name: /^Enlarge / })).toHaveLength(12)
+  })
+
+  it('keeps the enlarged gallery through minimise and handles Escape before closing the case study', async () => {
+    window.history.replaceState(null, '', '#project-rostaroo')
+    const user = userEvent.setup()
+    render(<App />)
+    const modal = screen.getByRole('dialog', { name: 'Rostaroo' })
+    const dialog = within(modal)
+    await user.click(dialog.getByRole('button', { name: 'Mobile' }))
+    const thumb = dialog.getByRole('button', { name: 'Enlarge My Shifts' })
+    thumb.focus()
+    await user.keyboard('{Enter}')
+    expect(document.activeElement).toBe(dialog.getByRole('button', { name: 'Back to screenshots' }))
+    await user.keyboard('{ArrowRight}')
+    expect(dialog.getByText('Weekly roster · 2 of 12')).toBeTruthy()
+    await user.click(dialog.getByRole('button', { name: 'Previous' }))
+    expect(dialog.getByText('My Shifts · 1 of 12')).toBeTruthy()
+    await user.click(dialog.getByRole('button', { name: 'Previous' }))
+    expect(dialog.getByText('Manager menu · 12 of 12')).toBeTruthy()
+
+    await user.click(dialog.getByRole('button', { name: 'Minimise' }))
+    await user.click(screen.getByRole('button', { name: 'Restore' }))
+    expect(dialog.getByText('Manager menu · 12 of 12')).toBeTruthy()
+    expect(window.location.hash).toBe('#project-rostaroo')
+    fireEvent(modal, new Event('cancel', { cancelable: true }))
+    expect(dialog.queryByRole('group', { name: /Enlarged / })).toBeNull()
+    expect(document.activeElement).toBe(thumb)
+    expect(modal.hasAttribute('open')).toBe(true)
+
+    fireEvent(modal, new Event('cancel', { cancelable: true }))
+    expect(modal.hasAttribute('open')).toBe(false)
+    expect(window.location.hash).toBe('#projects')
+  })
+
   it('keeps PAWTEL’s draft and submitted request when minimised without adding history entries', async () => {
     window.history.replaceState(null, '', '#projects')
     const user = userEvent.setup()

@@ -3,11 +3,12 @@ import { portfolioPdfUrl, publicAssetUrl } from './assets'
 import { about, github, livePortfolio, welcome } from './content'
 import { projectHash, projects, skills, type Project, type ProjectId } from './projects'
 import { toolCategories, tools, type ToolCategory } from './tools'
+import { rostarooPreview } from './rostarooCaptures'
 import './portfolio-print.css'
 
 const representativeImage = {
   pawtel: 'assets/projects/pawtel-host-dashboard.png',
-  rostaroo: 'assets/projects/rostaroo-weekly-roster.webp',
+  rostaroo: rostarooPreview.path,
   anivue: 'assets/projects/anivue-my-list.webp',
   gymquest: 'assets/projects/gymquest-create.webp',
 } satisfies Record<ProjectId, string>

@@ -74,7 +74,7 @@ export function RostarooRosterDemo() {
         <h4 id="roster-demo-title" tabIndex={-1} ref={heading}>Rostaroo roster demo</h4>
       </div>
       <div className="roster-demo-body">
-        <p className="status">Browser simulation with fictional staff and shifts.</p>
+        <p className="status">Simplified browser demonstration with fictional staff and shifts. It covers drafting and first publication.</p>
         <p><strong>{rosterWeek.venue}</strong> · {rosterWeek.label} · Adelaide time</p>
         <div className="roster-controls">
           <div className="roster-controls" role="group" aria-label="Roster demo role">

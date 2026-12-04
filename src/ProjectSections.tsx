@@ -5,6 +5,7 @@ import { ArtFigure, Window } from './windows'
 import { ProjectDemo } from './demos/ProjectDemo'
 import { ToolsCatalogue } from './ToolsCatalogue'
 import { ProjectWindowControls } from './ProjectWindowControls'
+import { RostarooGallery, RostarooPreview } from './RostarooGallery'
 import { useWindowMovement } from './useWindowMovement'
 
 const skillIds = Object.keys(skills) as SkillId[]
@@ -29,6 +30,7 @@ export function ProjectSections() {
   const previousVisibility = useRef<ProjectWindow['visibility']>('closed')
   const savedScroll = useRef(0)
   const closingFromTaskbar = useRef(false)
+  const galleryExit = useRef<HTMLButtonElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const scrollArea = useRef<HTMLDivElement>(null)
   const projectsHeading = useRef<HTMLHeadingElement>(null)
@@ -78,10 +80,10 @@ export function ProjectSections() {
         const target = trigger
           ?? document.getElementById(`card-project-${formerProject.id}`)
           ?? projectsHeading.current
-        // Fragment traversal can reset focus after popstate.
-        requestAnimationFrame(() => {
+        // Let native fragment traversal finish restoring the document's focus first.
+        window.setTimeout(() => {
           if (!modal.open && target?.isConnected) target.focus({ preventScroll: target === trigger && formerVisibility === 'open' })
-        })
+        }, 0)
       }
       openerId.current = undefined
     }
@@ -125,7 +127,7 @@ export function ProjectSections() {
     return (
       <article key={project.id}>
         <Window title={project.name} className={project.id} heading={project.additional ? 'h4' : 'h3'}>
-          <ArtFigure art={artwork[project.id]} label="Project illustration" />
+          {project.id === 'rostaroo' ? <RostarooPreview /> : <ArtFigure art={artwork[project.id]} label="Project illustration" />}
           <div className="project-info">
             <p>{project.description}</p>
             <ul className="tags">{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
@@ -202,7 +204,8 @@ export function ProjectSections() {
         ref={dialog}
         onCancel={event => {
           event.preventDefault()
-          closeProject()
+          if (galleryExit.current) galleryExit.current.click()
+          else closeProject()
         }}
       >
         {activeProject && (
@@ -218,12 +221,20 @@ export function ProjectSections() {
             />
             <div className="case-study-content" ref={scrollArea} tabIndex={0} role="region" aria-label="Case study content">
               <section aria-labelledby="case-overview">
-                <h3 id="case-overview">Overview</h3>
+                {activeProject.id === 'rostaroo' ? (
+                  <>
+                    <h3 id="case-overview">{activeProject.headline}</h3>
+                    <RostarooPreview />
+                  </>
+                ) : <h3 id="case-overview">Overview</h3>}
                 <p>{activeProject.overview}</p>
                 {activeProject.contribution && <p className="project-contribution"><strong>My contribution</strong> {activeProject.contribution}</p>}
                 <p className="status">{activeProject.status}</p>
                 <ul className="tags">{activeProject.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
-                {activeProject.demo && <ProjectDemo key={activeProject.id} id={activeProject.demo} />}
+                <div className={activeProject.id === 'rostaroo' ? 'rostaroo-actions' : undefined}>
+                  {activeProject.id === 'rostaroo' && <a className="button" href={activeProject.source}>Rostaroo on GitHub</a>}
+                  {activeProject.demo && <ProjectDemo key={activeProject.id} id={activeProject.demo} />}
+                </div>
               </section>
               <section aria-labelledby="case-functionality">
                 <h3 id="case-functionality">Functionality</h3>
@@ -232,11 +243,12 @@ export function ProjectSections() {
               <section aria-labelledby="case-engineering">
                 <h3 id="case-engineering">Engineering</h3>
                 <ul>{activeProject.engineering.map(item => <li key={item}>{item}</li>)}</ul>
+                {activeProject.validation && <p><strong>Validation.</strong> {activeProject.validation}</p>}
               </section>
               <section aria-labelledby="case-gallery">
                 <h3 id="case-gallery">Gallery</h3>
                 <p>{activeProject.galleryContext}</p>
-                {activeProject.screenshots.length ? (
+                {activeProject.id === 'rostaroo' ? <RostarooGallery exitButton={galleryExit} /> : activeProject.screenshots.length ? (
                   <div className="case-gallery">
                     {activeProject.screenshots.map(shot => (
                       <figure key={shot.path}>
@@ -247,10 +259,10 @@ export function ProjectSections() {
                   </div>
                 ) : <ArtFigure art={artwork[activeProject.id]} label="Project illustration" />}
               </section>
-              <section aria-labelledby="case-source">
+              {activeProject.id !== 'rostaroo' && <section aria-labelledby="case-source">
                 <h3 id="case-source">Source</h3>
                 <a className="button" href={activeProject.source}>{activeProject.name} on GitHub</a>
-              </section>
+              </section>}
               {activeProject.showcase && (
                 <section aria-labelledby="case-showcase">
                   <h3 id="case-showcase">{activeProject.showcase.label ?? 'Frontend showcase'}</h3>

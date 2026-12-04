@@ -37,3 +37,7 @@ The PDF companion was published on 3 December 2026 UTC. The public download matc
 
 - Verify portfolio copy, project status and links, skills, tool associations and final artwork before public release. Add email, LinkedIn and CV links when Victor provides them.
 - Develop animated sprites, wallpaper settings and optional discoveries.
+
+## Milestone 14 release preparation
+
+After Victor reviews the Milestone 13 Rostaroo presentation, regenerate and review the PDF companion, refresh affected README captures and publish the reviewed portfolio. The existing portfolio capture script’s Rostaroo framing needs review for the taller case-study header.

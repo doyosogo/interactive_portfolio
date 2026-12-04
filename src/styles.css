@@ -363,3 +363,53 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 }
 
 .contact-panel { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.rostaroo-preview { margin-block: .85rem; }
+.project-grid .rostaroo-preview { margin: 0; padding: .75rem; }
+.rostaroo-preview .rostaroo-preview-image { width: 100%; border: var(--line); }
+.rostaroo-preview .rostaroo-logo {
+  width: 3rem;
+  border: var(--line);
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.rostaroo-preview figcaption { display: flex; align-items: center; gap: .75rem; margin-top: .55rem; }
+.rostaroo-actions > .button { margin: .25rem .65rem .5rem 0; }
+.rostaroo-gallery { margin-top: .75rem; }
+.gallery-controls { display: flex; flex-wrap: wrap; gap: .6rem; }
+.gallery-controls [aria-pressed="true"] { background: var(--yellow); }
+.rostaroo-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  margin-block: .9rem;
+}
+.rostaroo-thumbnails.mobile { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr)); }
+.gallery-thumbnail {
+  min-width: 0;
+  padding: .45rem;
+  border: var(--line);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: inherit;
+  background: var(--paper);
+  font: inherit;
+  cursor: zoom-in;
+}
+.gallery-thumbnail:hover { background: var(--lavender); }
+.gallery-thumbnail img {
+  width: 100%;
+  aspect-ratio: 1586 / 1100;
+  object-fit: contain;
+  background: var(--desktop);
+}
+.mobile .gallery-thumbnail img { aspect-ratio: 390 / 844; }
+.gallery-thumbnail span { display: block; margin-top: .3rem; }
+.rostaroo-viewer figure { margin-top: 1rem; }
+.rostaroo-viewer img {
+  width: auto;
+  max-height: min(65dvh, 50rem);
+  margin-inline: auto;
+  object-fit: contain;
+  border: var(--line);
+}
+.rostaroo-viewer figcaption { margin-top: .4rem; text-align: center; }

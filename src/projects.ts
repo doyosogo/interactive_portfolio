@@ -1,4 +1,5 @@
 import type { ProjectDemoId } from './demos/ProjectDemo'
+import { rostarooPreview, type Screenshot } from './rostarooCaptures'
 
 export const skills = {
   react: 'React',
@@ -11,17 +12,13 @@ export const skills = {
   git: 'Git/GitHub',
   docker: 'Docker',
   interfaceDesign: 'Interface design',
+  css: 'CSS',
+  rest: 'REST APIs',
+  migrations: 'Database migrations',
+  testing: 'Automated testing',
 } as const
 
 export type SkillId = keyof typeof skills
-
-type Screenshot = {
-  path: string
-  width: number
-  height: number
-  alt: string
-  caption: string
-}
 
 type ProjectRecord = {
   id: string
@@ -29,6 +26,8 @@ type ProjectRecord = {
   name: string
   description: string
   status: string
+  headline?: string
+  validation?: string
   overview: string
   contribution?: string
   functionality: readonly string[]
@@ -88,37 +87,44 @@ const projectRegistry = [
     id: 'rostaroo',
     demo: 'rostaroo-roster',
     name: 'Rostaroo',
-    description: 'Weekly staff rostering for Adelaide cafés and restaurants.',
-    status: 'Full-stack portfolio project with a local demo.',
-    overview: 'Hospitality managers need to turn staff availability into a roster, and employees need to see their shifts and request changes. I built Rostaroo’s manager roster grid, mobile employee views and the backend workflows for publishing a week and reviewing changes.',
+    headline: 'Smarter staff scheduling for Australian hospitality',
+    validation: 'Vitest covers frontend behaviour, and Pytest exercises the API against PostgreSQL. Separate browser scenarios and a responsive QA checklist cover real-browser workflows.',
+    description: 'Smarter staff scheduling for Australian hospitality.',
+    status: 'Completed full-stack portfolio MVP.',
+    overview: 'Rostaroo helps Australian hospitality teams make a weekly roster, share it with staff and manage changes after publication. I built the React and TypeScript workspace and the FastAPI and PostgreSQL workflows behind it.',
     functionality: [
-      'Owners and managers can invite team members and draft weekly rosters with availability warnings and approved time off in view.',
-      'Employees can maintain weekly availability, see their own published shifts and request full-day time off.',
-      'After publication, managers can make recorded amendments or review cover and same-week swap requests once the colleague consents.',
+      'Weekly rostering. Managers draft shifts in a staff-by-day grid, review availability warnings, publish the week and record controlled amendments.',
+      'Team and onboarding. Owners and managers invite staff according to their role. Self-service onboarding supports one organisation per account.',
+      'Availability and time off. Staff submit recurring availability and full-day time-off requests. Managers can review both while planning the roster.',
+      'Cover and swaps. Staff propose cover or a same-week swap. A colleague must consent before a manager can approve the request.',
+      'Personal schedules. Employees can browse their published shifts as a list or calendar and follow the status of their own requests.',
     ],
     engineering: [
-      'A PostgreSQL exclusion constraint blocks overlapping shifts for one employee. Scheduling writes and time-off approval lock the relevant membership rows to coordinate concurrent changes.',
-      'Publication checks that the draft still matches the one the manager reviewed. The API rejects stale shift-change requests, and an approved swap saves both assignment changes and their history in one transaction.',
-      'The manager view uses a staff-by-day grid. The employee view puts the next shift and personal rota within easy reach on a phone.',
+      'FastAPI enforces roles and organisation membership on the server. Employees see their own published assignments and personal request history.',
+      'PostgreSQL excludes overlapping assignments. The scheduling service coordinates writes with time-off approval through membership locks. Ordinary availability conflicts prompt a warning for review.',
+      'Publication can reject a stale reviewed draft timestamp. Amendments and shift-change approvals check the roster revision so a stale review cannot overwrite a newer decision.',
+      'An approved cover or swap commits the new assignments and recorded before-and-after history in one transaction. History remains available when a shift is removed.',
+      'Alembic versions the schema. Docker Compose provides PostgreSQL 17 locally, and CI migrates a fresh PostgreSQL database and checks for schema drift.',
+      'The premium React redesign uses a shared typed REST client. Scheduling and permission rules stay in FastAPI and PostgreSQL.',
     ],
     stack: ['React / TypeScript', 'FastAPI / Python', 'PostgreSQL'],
     evidence: {
-      react: 'The roster grid handles team filtering and cell editing, while published cells expose amendment and history actions.',
-      typescript: 'The shared API client defines roster details, shifts and availability warnings for the editor.',
-      python: 'Scheduling services check availability and time off when assignments change.',
-      fastapi: 'Roster routes separate manager drafting and publication from personal published shifts.',
-      postgresql: 'A database exclusion constraint protects employee assignments from overlapping shifts.',
-      sql: 'The Alembic roster migration defines relational constraints linking shifts to organisation members.',
-      git: 'GitHub Actions runs frontend checks and exercises migrations and API tests against PostgreSQL.',
-      docker: 'Docker Compose defines the local PostgreSQL service used for development and the synthetic walkthrough.',
-      interfaceDesign: 'A desktop staff-by-day grid and a mobile personal rota give managers and employees views shaped around their tasks.',
+      react: 'Manager and employee views share workspace navigation, while the roster grid exposes drafting and amendment actions.',
+      typescript: 'The shared API client defines roster, availability and request contracts for the React views.',
+      python: 'Scheduling services check availability and approved time off when assignments change.',
+      fastapi: 'Route dependencies check organisation membership and role before exposing scheduling operations.',
+      postgresql: 'An exclusion constraint protects employee assignments from overlaps, and transactions preserve swap integrity.',
+      sql: 'SQLAlchemy queries scope data to a membership, and composite foreign keys protect organisation boundaries.',
+      git: 'Git tracks the premium redesign, and GitHub Actions runs frontend checks and migrates the PostgreSQL test database.',
+      docker: 'Docker Compose provides the local PostgreSQL 17 service for development and the synthetic walkthrough.',
+      interfaceDesign: 'A manager grid and a mobile personal rota support different scheduling tasks.',
+      css: 'Workspace styles adapt roster controls and navigation from desktop to narrow mobile screens.',
+      rest: 'The shared client calls scoped REST endpoints for drafts, publication, schedules and shift-change decisions.',
+      migrations: 'Alembic versions database constraints and the approval and amendment history tables.',
+      testing: 'Vitest exercises frontend behaviour. Pytest checks API workflows against PostgreSQL, with a separate real-browser walkthrough.',
     },
-    galleryContext: 'Captured from a local instance using the fictional Banksia Café team.',
-    screenshots: [
-      { path: 'assets/projects/rostaroo-weekly-roster.webp', width: 1440, height: 900, alt: 'Published weekly roster with employee rows, shifts and availability across seven days', caption: 'Manager’s weekly roster' },
-      { path: 'assets/projects/rostaroo-shift-changes.webp', width: 1440, height: 900, alt: 'Manager review of a cover request comparing the original and proposed assignments and showing an availability warning', caption: 'Cover request review' },
-      { path: 'assets/projects/rostaroo-employee-mobile-rota.webp', width: 390, height: 844, alt: 'Mobile employee rota showing the next published shift, weekly hours and bottom navigation', caption: 'Employee rota on mobile' },
-    ],
+    galleryContext: 'Premium application captures from a local workspace seeded with fictional Banksia Café data.',
+    screenshots: [rostarooPreview],
     source: 'https://github.com/doyosogo/rostaroo',
   },
   {
