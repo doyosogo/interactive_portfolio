@@ -30,6 +30,21 @@ The phone check used viewport emulation. The two demos exercised fictional brows
 
 The mobile check used viewport emulation.
 
+## Rostaroo 2.0 portfolio publication
+
+| Item | Verified result |
+| --- | --- |
+| Published | 4 December 2026 UTC |
+| Revision | `2ac37ebad61b4fabf5289b732462b7627a590a8c` |
+| CI | Passed for the exact published revision. [CI run](https://github.com/doyosogo/interactive_portfolio/actions/runs/47308513887) |
+| Pages | One manual dispatch for that revision. Both build and deploy passed, and the Pages environment returned the expected URL. [Deployment run](https://github.com/doyosogo/interactive_portfolio/actions/runs/47308592068) · [Public portfolio](https://doyosogo.github.io/interactive_portfolio/) |
+| Rostaroo presentation | Headless Chrome at 1440 and 390 CSS pixels verified the official logo, premium dashboard preview, direct hash and refresh. The desktop and mobile galleries decoded all 25 approved captures, including those under **More screenshots**. |
+| Interactions | Enlarged viewing, arrow navigation, Escape, focus restoration, Back and Forward, and minimise/restore passed at both widths. Minimise/restore retained the selected Rostaroo image and the published fictional roster. PAWTEL reached Awaiting payment. Anivue, GymQuest, Skills, Tools and Oona passed smoke checks. |
+| Download and print | Contact linked to the [public PDF](https://doyosogo.github.io/interactive_portfolio/downloads/victor-godoy-portfolio.pdf). It returned HTTP 200 with `application/pdf` and a valid PDF signature. The 4,867,080-byte response matched the committed file exactly. The [print view](https://doyosogo.github.io/interactive_portfolio/?print=1) rendered all four sections with the current Rostaroo logo, Manager Dashboard and MVP copy. |
+| README gallery | All seven PNG paths resolved on GitHub at the published revision and matched their committed bytes, including the refreshed Projects, Rostaroo demo and About images. |
+
+The mobile checks used viewport emulation. Both demos used fictional browser state. The Rostaroo demo covers drafting and first publication.
+
 ## Repository and runtime
 
 Keep the release on `main`, with Actions enabled and the official actions permitted by repository policy. GitHub’s public-repository Pages plan is sufficient for this site. The repository was verified public before the first release. Use Node.js 24 for release checks. It matches the engines in `package.json`; npm installs from `package-lock.json` using `npm ci`. The workflows use GitHub-hosted Ubuntu runners and GitHub’s built-in credentials. [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

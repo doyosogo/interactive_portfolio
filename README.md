@@ -54,7 +54,7 @@ Run `npm run portfolio:pdf` from the repository root with dependencies and Googl
 
 Regenerate and review every page when the selected project copy, screenshots or links change. Check pagination, selectable text and link destinations, then compare the PDF under `public/downloads/` with the copy in `dist/downloads/`.
 
-The unpublished Milestone 14 release candidate includes a four-page, 4,867,080-byte PDF and refreshed Projects, Rostaroo demo and About images. The other four README captures retain their original provenance. To reproduce the selective refresh, run `npm run screenshots -- 02-projects-desktop 04-rostaroo-demo 06-about-desktop`. [Capture record](docs/images/portfolio/README.md)
+The published Rostaroo 2.0 portfolio update includes a four-page, 4,867,080-byte PDF and refreshed Projects, Rostaroo demo and About images. The other four README captures retain their original provenance. To reproduce the selective refresh, run `npm run screenshots -- 02-projects-desktop 04-rostaroo-demo 06-about-desktop`. [Capture record](docs/images/portfolio/README.md)
 
 ## Project window controls
 
