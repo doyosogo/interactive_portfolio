@@ -22,7 +22,7 @@ function capture(device: GalleryDevice, file: string, caption: string, alt: stri
 }
 
 const desktop = [
-  capture('Desktop', 'manager-dashboard', 'Manager dashboard', 'Banksia Café manager dashboard with roster summary and team actions'),
+  capture('Desktop', 'manager-dashboard', 'Manager dashboard', 'Banksia Café manager dashboard with team shortcuts and published roster counts'),
   capture('Desktop', 'weekly-roster', 'Weekly roster', 'Staff assignments arranged in a grid by employee and day'),
   capture('Desktop', 'my-shifts', 'My Shifts', 'Employee rota with upcoming shift and assignments for the week'),
   capture('Desktop', 'landing', 'Landing page', 'Rostaroo welcome page introducing the staff scheduling workspace'),
@@ -38,6 +38,7 @@ const desktop = [
 ]
 
 export const rostarooPreview = desktop[0]
+export const rostarooMobilePreview = capture('Mobile', 'manager-dashboard', 'Manager dashboard', 'Manager summary cards above the mobile navigation bar')
 
 export const rostarooGallery = {
   Desktop: { images: desktop, featured: 9 },
@@ -46,7 +47,7 @@ export const rostarooGallery = {
     images: [
       capture('Mobile', 'my-shifts', 'My Shifts', 'Mobile rota with the featured upcoming shift and weekday list'),
       capture('Mobile', 'weekly-roster', 'Weekly roster', 'Mobile manager roster with day selection and staff assignments'),
-      capture('Mobile', 'manager-dashboard', 'Manager dashboard', 'Manager summary cards above the mobile navigation bar'),
+      rostarooMobilePreview,
       capture('Mobile', 'my-availability', 'My availability', 'Mobile editor with recurring availability grouped by day'),
       capture('Mobile', 'my-time-off', 'My time off', 'Mobile employee form for requesting a date range off'),
       capture('Mobile', 'cover-and-swaps', 'Cover and swaps', 'Mobile employee workspace for shift-change requests'),

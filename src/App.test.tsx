@@ -77,7 +77,7 @@ describe('portfolio projects', () => {
     render(<App />)
     const card = screen.getByRole('link', { name: 'Explore Rostaroo' })
     const preview = within(card.closest('article')!)
-    expect(preview.getByRole('img', { name: 'Rostaroo logo' }).getAttribute('src')).toMatch(/rostaroo_logo\.png$/)
+    expect(preview.getByAltText('').getAttribute('src')).toMatch(/rostaroo_logo\.png$/)
     expect(preview.getByRole('img', { name: /manager dashboard/i }).getAttribute('src')).toMatch(/rostaroo\/desktop\//)
     await user.click(card)
 

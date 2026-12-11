@@ -1,5 +1,5 @@
 import type { ProjectDemoId } from './demos/ProjectDemo'
-import { rostarooPreview, type Screenshot } from './rostarooCaptures'
+import { rostarooLogo, rostarooMobilePreview, rostarooPreview, type Screenshot } from './rostarooCaptures'
 
 export const skills = {
   react: 'React',
@@ -37,6 +37,8 @@ type ProjectRecord = {
   evidence: Partial<Record<SkillId, string>>
   galleryContext: string
   screenshots: readonly Screenshot[]
+  cardLogo?: Pick<Screenshot, 'path' | 'width' | 'height'>
+  mobileScreenshot?: Screenshot
   source: string
   demo?: ProjectDemoId
   showcase?: { url: string; description: string; label?: string }
@@ -49,6 +51,7 @@ const projectRegistry = [
     id: 'pawtel',
     demo: 'pawtel-booking',
     name: 'PAWTEL',
+    cardLogo: { path: 'assets/projects/pawtel-paw-mark.svg', width: 24, height: 24 },
     description: 'A pet-boarding marketplace for dog and cat owners and hosts.',
     status: 'Portfolio MVP with a live frontend showcase.',
     overview: 'Pet owners need a way to find a suitable stay and request dates. Hosts need to manage listings and decide which requests they can accept. I built PAWTEL’s search and booking interface, the booking API and the database rules that support that exchange.',
@@ -88,6 +91,8 @@ const projectRegistry = [
     id: 'rostaroo',
     demo: 'rostaroo-roster',
     name: 'Rostaroo',
+    cardLogo: rostarooLogo,
+    mobileScreenshot: rostarooMobilePreview,
     headline: 'Smarter staff scheduling for Australian hospitality',
     printEngineering: 'FastAPI scopes roster access by role and organisation. PostgreSQL blocks overlapping shifts, and a revision check catches stale approvals. An approved swap saves both assignments and their history in one transaction.',
     validation: 'Vitest covers frontend behaviour, and Pytest exercises the API against PostgreSQL. Separate browser scenarios and a responsive QA checklist cover real-browser workflows.',

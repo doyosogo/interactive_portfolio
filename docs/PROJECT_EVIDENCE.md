@@ -21,6 +21,8 @@ The files below were copied unchanged from the reviewed commit’s `docs/images/
 | `pawtel-listing.png` | Stay details and availability |
 | `pawtel-host-dashboard.png` | Host workspace |
 
+The project card uses the marketplace screenshot and PAWTEL’s paw mark, extracted from the header icon in `frontend/src/components/Icon.tsx` at revision `b089536746db78b0968898d819037d72faabab8e`.
+
 ### In-portfolio booking demonstration
 
 Milestone 5 reviewed PAWTEL’s committed `d63d519d16c9eba8656a666ba9f572fa746f2b63` again. The portfolio implementation is in `src/demos/`.
@@ -57,7 +59,7 @@ The supplied baseline is 230 automated passes, comprising 86 frontend tests acro
 
 ### Screenshot and logo provenance
 
-The official 1264 × 1264 PNG comes from `docs/screenshots/rostaroo_logo.png` at the reviewed commit. A committed transparent variant exists. The portfolio uses the exact approved original. All 25 lossless WebP captures came from the same commit's `docs/screenshots/premium/{desktop,mobile}/`, with unchanged bytes and filenames in `public/assets/projects/rostaroo/{desktop,mobile}/`. Desktop has 13 images, all 1586 px wide and 1100 px high except `my-availability.webp` (1290 high) and `cover-and-swaps.webp` (1550 high). All 12 mobile images are 390 × 844. The dashboard is the card and header preview. The capture procedure used disposable PostgreSQL, Playwright Chromium and synthetic Banksia Café data, as documented in `docs/demo-walkthrough.md` and `scripts/capture_portfolio.py`.
+The official 1264 × 1264 PNG comes from `docs/screenshots/rostaroo_logo.png` at the reviewed commit. A committed transparent variant exists. The portfolio uses the exact approved original. All 25 lossless WebP captures came from the same commit's `docs/screenshots/premium/{desktop,mobile}/`, with unchanged bytes and filenames in `public/assets/projects/rostaroo/{desktop,mobile}/`. Desktop has 13 images, all 1586 px wide and 1100 px high except `my-availability.webp` (1290 high) and `cover-and-swaps.webp` (1550 high). All 12 mobile images are 390 × 844. The case-study header uses the desktop manager dashboard. The project card shows the corresponding mobile capture on narrow phones. The capture procedure used disposable PostgreSQL, Playwright Chromium and synthetic Banksia Café data, as documented in `docs/demo-walkthrough.md` and `scripts/capture_portfolio.py`.
 
 ### In-portfolio roster demonstration
 

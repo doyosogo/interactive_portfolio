@@ -124,10 +124,35 @@ export function ProjectSections() {
   }
 
   function renderProjectCard(project: Project) {
+    const [screenshot] = project.screenshots
+    const { cardLogo, mobileScreenshot } = project
+
     return (
-      <article key={project.id}>
+      <article className="project-card" key={project.id}>
         <Window title={project.name} className={project.id} heading={project.additional ? 'h4' : 'h3'}>
-          {project.id === 'rostaroo' ? <RostarooPreview /> : <ArtFigure art={artwork[project.id]} label="Project illustration" />}
+          {screenshot ? (
+            <figure className="project-showcase">
+              <picture className="project-shot">
+                {mobileScreenshot && (
+                  <source media="(max-width: 480px)" srcSet={publicAssetUrl(mobileScreenshot.path)}
+                    width={mobileScreenshot.width} height={mobileScreenshot.height} />
+                )}
+                <img src={publicAssetUrl(screenshot.path)} width={screenshot.width} height={screenshot.height}
+                  alt={screenshot.alt} loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>
+                {cardLogo && (
+                  <img className="project-mark" src={publicAssetUrl(cardLogo.path)} width={cardLogo.width}
+                    height={cardLogo.height} alt="" loading="lazy" />
+                )}
+                <span>{screenshot.caption}</span>
+              </figcaption>
+            </figure>
+          ) : (
+            <div className="project-showcase">
+              <ArtFigure art={artwork[project.id]} label="Project illustration" />
+            </div>
+          )}
           <div className="project-info">
             <p>{project.description}</p>
             <ul className="tags">{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul>
