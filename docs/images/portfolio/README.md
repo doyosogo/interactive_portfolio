@@ -5,7 +5,7 @@ These images are genuine renders of the local production build served beneath `/
 | Image | Framing and state |
 | --- | --- |
 | [01-home-desktop.png](01-home-desktop.png) | Desktop navigation and introduction with Frankie’s labelled placeholder artwork. |
-| [02-projects-desktop.png](02-projects-desktop.png) | Projects section with application screenshots for PAWTEL and Rostaroo, followed by Anivue and GymQuest under Additional projects. |
+| [02-projects-desktop.png](02-projects-desktop.png) | Projects section with application screenshots for PAWTEL, Rostaroo and Rip and Sleeve, followed by Anivue and GymQuest under Additional projects. |
 | [03-pawtel-demo.png](03-pawtel-demo.png) | Cropped case-study window with Host preview after a fictional three-night request was accepted. The $171.77 AUD quote and awaiting-payment status remain visible. |
 | [04-rostaroo-demo.png](04-rostaroo-demo.png) | Cropped case-study window with Manager preview after adding Ada’s Monday shift and publishing the sample roster. |
 | [05-tools-desktop.png](05-tools-desktop.png) | Tools controls filtered by React, with React Router selected and its three case-study links visible. |
@@ -37,7 +37,7 @@ PAWTEL’s check-in is seven days ahead of the capture’s UTC date, with checko
 | File | Dimensions | Captured (UTC) | Portfolio source |
 | --- | --- | --- | --- |
 | `01-home-desktop.png` | 1440 × 682 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
-| `02-projects-desktop.png` | 1161 × 1859 px | 2026-12-11 | `7d9443117766762c1cacec5ffba1d8a7095f1855 (with local site changes)` |
+| `02-projects-desktop.png` | 1161 × 1828 px | 2026-12-11 | `4c48ac4d044d75847a49321fb3d151f3ced1765f (with local site changes)` |
 | `03-pawtel-demo.png` | 874 × 571 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
 | `04-rostaroo-demo.png` | 874 × 799 px | 2026-12-04 | `6297ea0775795126ebec8cd24436edfffec0a4b1 (with local site changes)` |
 | `05-tools-desktop.png` | 1161 × 718 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |

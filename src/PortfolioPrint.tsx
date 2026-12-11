@@ -11,7 +11,9 @@ const representativeImage = {
   rostaroo: rostarooPreview.path,
   anivue: 'assets/projects/anivue-my-list.webp',
   gymquest: 'assets/projects/gymquest-create.webp',
-} satisfies Record<ProjectId, string>
+} satisfies Partial<Record<ProjectId, string>>
+
+type PrintProject = Project & { id: keyof typeof representativeImage }
 
 const selectedTools = ['react', 'react-router', 'tailwind', 'fastapi', 'postgresql', 'sqlalchemy',
   'alembic', 'docker', 'github-actions', 'git', 'vite', 'npm', 'pytest', 'vitest', 'playwright',
@@ -40,7 +42,7 @@ function ProjectLinks({ project }: { project: Project }) {
   )
 }
 
-function ProjectImage({ project }: { project: Project }) {
+function ProjectImage({ project }: { project: PrintProject }) {
   const shot = project.screenshots.find(image => image.path === representativeImage[project.id])
   if (!shot) throw new Error(`No print screenshot for ${project.name}`)
   return (
@@ -52,8 +54,9 @@ function ProjectImage({ project }: { project: Project }) {
 }
 
 export function PortfolioPrint() {
-  const featured = projects.filter(project => !project.additional)
-  const additional = projects.filter(project => project.additional)
+  const printProjects = projects.filter((project): project is PrintProject => Object.hasOwn(representativeImage, project.id))
+  const featured = printProjects.filter(project => !project.additional)
+  const additional = printProjects.filter(project => project.additional)
 
   return (
     <main className="pdf-document">
@@ -91,7 +94,7 @@ export function PortfolioPrint() {
           </dl>
           <h2>Projects in this portfolio</h2>
           <ul className="pdf-project-index">
-            {projects.map(project => (
+            {printProjects.map(project => (
               <li key={project.id}>
                 <a href={livePortfolio + projectHash(project)}>{project.name}</a>
                 <p>{project.description}</p>

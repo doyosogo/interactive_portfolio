@@ -10,6 +10,12 @@ import { useWindowMovement } from './useWindowMovement'
 
 const skillIds = Object.keys(skills) as SkillId[]
 const projectFromLocation = () => projects.find(project => projectHash(project) === window.location.hash)
+const projectArtwork: Partial<Record<Project['id'], (typeof artwork)[keyof typeof artwork]>> = artwork
+
+function ProjectIllustration({ id }: { id: Project['id'] }) {
+  const art = projectArtwork[id]
+  return art ? <ArtFigure art={art} label="Project illustration" /> : null
+}
 
 type ProjectWindow = { visibility: 'closed' } | { visibility: 'open' | 'minimised'; project: Project }
 const closedWindow = { visibility: 'closed' } as const
@@ -150,7 +156,7 @@ export function ProjectSections() {
             </figure>
           ) : (
             <div className="project-showcase">
-              <ArtFigure art={artwork[project.id]} label="Project illustration" />
+              <ProjectIllustration id={project.id} />
             </div>
           )}
           <div className="project-info">
@@ -181,7 +187,7 @@ export function ProjectSections() {
       <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading" ref={projectsHeading} tabIndex={-1}>Projects</h2>
         {activeSkill && <p className="filter-summary">Showing projects for {skills[activeSkill]}.</p>}
-        {featuredProjects.length > 0 && <div className="project-grid">{featuredProjects.map(renderProjectCard)}</div>}
+        {featuredProjects.length > 0 && <div className="project-grid featured-project-grid">{featuredProjects.map(renderProjectCard)}</div>}
         {additionalProjects.length > 0 && (
           <section className="additional-projects" aria-labelledby="additional-projects-heading">
             <h3 id="additional-projects-heading">Additional projects</h3>
@@ -282,7 +288,7 @@ export function ProjectSections() {
                       </figure>
                     ))}
                   </div>
-                ) : <ArtFigure art={artwork[activeProject.id]} label="Project illustration" />}
+                ) : <ProjectIllustration id={activeProject.id} />}
               </section>
               {activeProject.id !== 'rostaroo' && <section aria-labelledby="case-source">
                 <h3 id="case-source">Source</h3>

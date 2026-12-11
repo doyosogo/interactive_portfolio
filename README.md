@@ -1,6 +1,6 @@
 # Victor's pixel desktop
 
-Victor Godoy's software development portfolio. The portfolio includes shareable case studies for PAWTEL, Rostaroo, Anivue and GymQuest, evidence-backed Skills and a searchable Tools catalogue.
+Victor Godoy's software development portfolio. The portfolio includes shareable case studies for PAWTEL, Rostaroo, Rip and Sleeve, Anivue and GymQuest, evidence-backed Skills and a searchable Tools catalogue.
 
 ## Screenshots
 
@@ -8,7 +8,7 @@ Victor Godoy's software development portfolio. The portfolio includes shareable 
 
 | Projects | Tools catalogue |
 | --- | --- |
-| [![Project windows for PAWTEL, Rostaroo, Anivue and GymQuest, including Rostaroo’s premium dashboard and official logo](docs/images/portfolio/02-projects-desktop.png)](docs/images/portfolio/02-projects-desktop.png) | [![Tools search for React with React Router selected and links to project evidence](docs/images/portfolio/05-tools-desktop.png)](docs/images/portfolio/05-tools-desktop.png) |
+| [![Project windows for PAWTEL, Rostaroo, Rip and Sleeve, Anivue and GymQuest, including Rostaroo’s premium dashboard and official logo](docs/images/portfolio/02-projects-desktop.png)](docs/images/portfolio/02-projects-desktop.png) | [![Tools search for React with React Router selected and links to project evidence](docs/images/portfolio/05-tools-desktop.png)](docs/images/portfolio/05-tools-desktop.png) |
 | Featured and additional projects | Tool search and linked project evidence |
 | **PAWTEL booking demo** | **Rostaroo roster demo** |
 | [![PAWTEL case-study window with a fictional three-night booking quote and awaiting-payment status](docs/images/portfolio/03-pawtel-demo.png)](docs/images/portfolio/03-pawtel-demo.png) | [![Rostaroo case-study window showing the published fictional café roster](docs/images/portfolio/04-rostaroo-demo.png)](docs/images/portfolio/04-rostaroo-demo.png) |
@@ -44,7 +44,7 @@ The portfolio is live on [GitHub Pages](https://doyosogo.github.io/interactive_p
 
 ## Content and artwork
 
-Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. The project cards show application screenshots with captions. Frankie and the character art use labelled SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-anivue` and `#project-gymquest`. PAWTEL and Rostaroo appear first, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo presents a completed full-stack MVP for Australian hospitality, with the official logo, premium desktop and mobile application captures and a separate simplified browser roster demo. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
+Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. The project cards show application screenshots with captions. Frankie and the character art use labelled SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-rip-and-sleeve`, `#project-anivue` and `#project-gymquest`. PAWTEL, Rostaroo and Rip and Sleeve are featured, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo presents a completed full-stack MVP for Australian hospitality, with the official logo, premium desktop and mobile application captures and a separate simplified browser roster demo. Rip and Sleeve links to its live Pokémon pack simulator and shows the shop, reveal, collection and binder. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
 
 ## Downloadable portfolio companion
 
@@ -90,4 +90,4 @@ Edit catalogue records in `src/tools.ts` and record the basis for project links 
 
 Run `npm run lint`, `npm run test:run` and `npm run build`. To review the build separately from the dev server, run `npm run preview -- --host 127.0.0.1 --port 4188 --strictPort` and open [the production preview](http://127.0.0.1:4188/interactive_portfolio/).
 
-In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check the direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner and GymQuest’s progression rules, then select All projects to restore the full collection. In Tools, open an Anivue case study from AniList API and check that closing restores focus. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.
+In Tools, search for Postgres or React Query, combine a query with the category filter and use Reset filters to restore the catalogue. Open a case study from a tool detail and check that Close returns focus to its link. Check the direct project hashes and refresh, close with Escape, and use Back and Forward. On a phone-sized viewport, scroll the case study and check that the Close button remains reachable. Select JavaScript to see PAWTEL’s test runner, Rip and Sleeve’s browser interactions and GymQuest’s progression rules, then select All projects to restore the full collection. In Tools, open an Anivue case study from AniList API and check that closing restores focus. Check that Oona still opens by keyboard or touch. The jsdom test suite verifies application behaviour. Native modal focus, scrolling and Escape need a browser.

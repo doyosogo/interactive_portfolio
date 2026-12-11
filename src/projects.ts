@@ -135,6 +135,43 @@ const projectRegistry = [
     source: 'https://github.com/doyosogo/rostaroo',
   },
   {
+    id: 'rip-and-sleeve',
+    name: 'Rip and Sleeve',
+    description: 'An unofficial Pokémon pack-opening simulator and card collection for the browser.',
+    status: 'Live demo',
+    overview: 'Browse vintage and modern boosters, spend fictional play funds and see what each pack contains. Saved pulls build up a searchable collection and can be arranged in binders.',
+    functionality: [
+      'Filter the pack shop by era or search by set name. Claim a daily allowance and earn quest rewards in simulated funds.',
+      'Reveal pulls one card at a time or all at once, then inspect individual cards.',
+      'Search and filter owned cards, browse automatic nine-pocket set binders, or create a custom binder with cards from different sets.',
+    ],
+    engineering: [
+      'The static app uses HTML, CSS and vanilla JavaScript modules. A bundled JSON catalogue supplies the pack shelf, with separate card pools for individual sets.',
+      'An IndexedDB transaction checks the simulated balance, deducts the pack price and saves pulled cards together. The wallet, collection and custom binders persist in the current browser profile for the site.',
+      'Responsive CSS adapts the shop, binder and navigation to narrow screens. Pack reveals use native buttons in a dialog, with focus moved to the next action after a reveal.',
+    ],
+    stack: ['HTML / CSS', 'Vanilla JavaScript', 'IndexedDB'],
+    evidence: {
+      javascript: 'JavaScript modules handle pack selection, card reveals, quests and browser saves.',
+      css: 'Media queries adapt shop, binder and navigation layouts for narrow screens.',
+      interfaceDesign: 'The reveal dialog supports flipping individual cards or revealing the full pack, and the collection uses a familiar nine-pocket binder layout.',
+    },
+    galleryContext: 'Application captures from the repository’s Daily pulls walkthrough, using fictional play funds.',
+    cardLogo: { path: 'assets/projects/rip-and-sleeve/rip-and-sleeve-mark.png', width: 64, height: 64 },
+    mobileScreenshot: {
+      path: 'assets/projects/rip-and-sleeve/daily-pulls-mobile.webp', width: 390, height: 844,
+      alt: 'Daily pulls quest progress above the pack shelf filters and mobile navigation', caption: 'Daily pulls on mobile',
+    },
+    screenshots: [
+      { path: 'assets/projects/rip-and-sleeve/pack-shop.webp', width: 1440, height: 1340, alt: 'Daily allowance and quest progress above the pack shelf and its filters', caption: 'Pack shop and Daily pulls' },
+      { path: 'assets/projects/rip-and-sleeve/pack-reveal.webp', width: 1440, height: 900, alt: 'Paldean Fates reveal dialog with a Pineco pull beside the next face-down card', caption: 'Pack reveal' },
+      { path: 'assets/projects/rip-and-sleeve/collection.webp', width: 1440, height: 1060, alt: 'Collection view with search and filters above eleven saved cards', caption: 'Saved collection' },
+      { path: 'assets/projects/rip-and-sleeve/set-binder.webp', width: 1440, height: 1387, alt: 'Paldean Fates set binder with nine filled pockets and page controls', caption: 'Nine-pocket set binder' },
+    ],
+    source: 'https://github.com/doyosogo/rip-and-sleeve',
+    showcase: { url: 'https://ripnsleeve.vercel.app/', label: 'Live demo', description: 'Open a booster with simulated play funds and build a collection saved in your browser.' },
+  },
+  {
     id: 'anivue',
     additional: true,
     name: 'Anivue',

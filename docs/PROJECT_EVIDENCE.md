@@ -109,3 +109,25 @@ The GymQuest gallery uses the committed README captures in `screenshots/`, visua
 | --- | --- |
 | `02.Dashboard.png` | `gymquest-dashboard.webp` |
 | `03.Create.png` | `gymquest-create.webp` |
+
+## Rip and Sleeve
+
+Reviewed the committed source at `ebec281b0bff246811ded636d068715ae185ddb2`. The local clone’s `origin` points to the [Rip and Sleeve source repository](https://github.com/doyosogo/rip-and-sleeve).
+
+| Claim | Reviewed source |
+| --- | --- |
+| Static HTML, CSS and vanilla JavaScript modules with bundled JSON | `README.md`, `index.html`, `app.js`, `data/catalog.json` and the per-set pools. The local run command serves static files over HTTP. |
+| Fictional allowance, quests, pack purchases and individual or bulk reveals | `app.js` handles shop and reveal controls, `packs.js` implements pack recipes, `quests.js` tracks rewards and `storage.js` checks and updates the play balance. |
+| Searchable collection, set binders and custom binders | `index.html` defines collection controls and `app.js` renders saved cards, set pages and the custom binder editor. |
+| Browser persistence | `storage.js` uses IndexedDB for the wallet, owned cards and custom binders, and commits the purchase and pulls together in one transaction. |
+| Responsive layouts and keyboard controls | `styles.css` adapts the layout and navigation. `index.html` and `app.js` use native dialog and button controls and move focus after reveals. |
+
+The source README documents the Daily pulls captures. The portfolio re-encodes the committed PNGs as lossless WebP at their original dimensions. The project mark is the unchanged `assets/favicon.png` referenced in the app’s HTML.
+
+| Source under `docs/screenshots/daily-pulls/` | Portfolio asset under `public/assets/projects/rip-and-sleeve/` |
+| --- | --- |
+| `01-pack-shop.png` | `pack-shop.webp` |
+| `02-pack-reveal.png` | `pack-reveal.webp` |
+| `03-collection.png` | `collection.webp` |
+| `04-binder.png` | `set-binder.webp` |
+| `05-mobile.png` | `daily-pulls-mobile.webp` |

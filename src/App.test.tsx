@@ -212,6 +212,25 @@ describe('portfolio projects', () => {
     await waitFor(() => expect(screen.getByRole('dialog', { name: 'Anivue' })).toBeTruthy())
   })
 
+  it('opens Rip and Sleeve from its featured card with the gallery and external links', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const card = screen.getByRole('link', { name: 'Explore Rip and Sleeve' })
+    expect(card.closest('.additional-projects')).toBeNull()
+    await user.click(card)
+
+    expect(window.location.hash).toBe('#project-rip-and-sleeve')
+    const dialog = within(screen.getByRole('dialog', { name: 'Rip and Sleeve' }))
+    const gallery = within(dialog.getByRole('region', { name: 'Gallery' }))
+    expect(gallery.getAllByRole('img')).toHaveLength(4)
+    expect(gallery.getByRole('img', { name: /nine filled pockets/i })).toBeTruthy()
+    expect(dialog.getByRole('link', { name: 'Rip and Sleeve on GitHub' }).getAttribute('href')).toBe('https://github.com/doyosogo/rip-and-sleeve')
+    expect(dialog.getByRole('link', { name: 'Open Rip and Sleeve live demo' }).getAttribute('href')).toBe('https://ripnsleeve.vercel.app/')
+    await user.click(dialog.getByRole('button', { name: 'Close' }))
+    await waitFor(() => expect(document.activeElement).toBe(card))
+  })
+
   it('filters projects to implementation evidence and restores all projects', async () => {
     const user = userEvent.setup()
     render(<App />)
