@@ -143,8 +143,9 @@ figcaption { font-size: .875rem; text-align: center; padding-inline: .4rem; }
 }
 .character-panel { grid-area: character; display: flex; flex-direction: column; background: #d0cdf2; }
 .character-panel figure { flex: 1; align-content: center; }
-.character-panel img { width: 192px; }
+.character-panel img { width: 208px; }
 .portrait-panel { grid-area: portrait; background: #dce6ff; }
+.portrait-panel img { width: 224px; }
 .about-grid figure { padding: .8rem; }
 .profile-panel { grid-area: profile; }
 .profile-panel ul { padding: .8rem .75rem .8rem 1.9rem; list-style-type: square; }
@@ -152,13 +153,18 @@ figcaption { font-size: .875rem; text-align: center; padding-inline: .4rem; }
 .story p + p { margin-top: 1rem; }
 .companion-panel { grid-area: companion; align-self: start; }
 .companion-panel .title-bar { background: var(--coral); }
-summary { cursor: pointer; padding: .65rem; }
-summary:hover, details[open] summary { background: #fff1cc; }
-summary img, summary span { display: inline-block; vertical-align: middle; }
-summary img { margin-right: .5rem; }
-summary span { max-width: calc(100% - 4rem); }
-summary small { display: block; color: var(--muted); font-size: .875rem; }
-details p { padding: .65rem; }
+.companion-panel summary { cursor: pointer; padding: .65rem; }
+.companion-panel summary:hover, .companion-panel details[open] summary { background: #fff1cc; }
+.companion-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  max-width: calc(100% - 1.25rem);
+  vertical-align: middle;
+}
+.companion-summary img { width: 112px; flex-shrink: 0; }
+.companion-panel summary small { display: block; color: var(--muted); font-size: .875rem; }
+.companion-panel details p { padding: .65rem; }
 .companion-panel details[open] summary img { animation: oona-hop 180ms steps(1, end); }
 @keyframes oona-hop {
   0%, 80%, 100% { translate: 0 0; }
@@ -397,7 +403,7 @@ body:has(.project-dialog[open]) { overflow: hidden; }
     grid-template-rows: none;
   }
   .frankie img { width: 144px; }
-  .character-panel img { width: 96px; }
+  .character-panel img { width: 176px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

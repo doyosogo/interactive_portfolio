@@ -1,18 +1,15 @@
-# Artwork replacement
+# About artwork
 
-The original SVGs under `public/assets/placeholders/` use integer-aligned shapes and native viewBoxes. The site reserves image space using those native dimensions and scales artwork proportionally.
+The final artwork is supplied in `docs/images/pixel_arts/`. The site serves byte-for-byte PNG copies from `public/assets/characters/` through the shared base-path helper.
 
-| Artwork | Native canvas | Final form | Suggested filename |
+| Panel | Original | Production asset | Native canvas |
 | --- | --- | --- | --- |
-| Victor portrait | 128 × 128 px | Transparent PNG, head and shoulders | `victor-portrait.png` |
-| Victor full-body | 96 × 160 px | Transparent PNG, optional | `victor-full-body.png` |
-| Oona seated | 48 × 48 px | Transparent PNG with the whole seated Ragdoll and raised tail inside the canvas | `oona.png` |
+| Character | `body_pixelart.png` | `victor-full-body.png` | 704 × 1408 px |
+| Portrait | `portrait_pixelart.png` | `victor-portrait.png` | 1024 × 1024 px |
+| Companion | `oona_pixelart.png` | `oona.png` | 1024 × 1024 px |
 
-1. Export the final art as a transparent PNG at the exact native size. Keep the artwork inside the canvas.
-2. Put the file in `public/assets/characters/`.
-3. Update the corresponding entry in `src/assets.ts`. For example, set the portrait path to `assets/characters/victor-portrait.png` with no leading slash. Keep its width and height at 128, describe the actual artwork in its alt text and set `placeholder` to `false`. Leave the full-body placeholder selected until replacement art exists.
-4. Run `npm run build` and preview it beneath `/interactive_portfolio/`. Check image loading, proportions, labels and framing at desktop and phone widths.
+All three canvases have fully transparent background pixels and some partially transparent edge pixels. The character shows shoes and hair within the canvas. Victor’s portrait ends at the shoulders, and Oona’s portrait ends across the lower fur at the supplied canvas edge. The site displays the whole canvas as supplied.
 
-Future animation frames must share the same canvas and consistent character positioning. Agree the exact frame counts and dimensions before artwork creation.
+`src/assets.ts` records each production path, native dimensions and alt text. The About styles set display widths, retain the intrinsic aspect ratios and use pixelated rendering. The existing provisional SVG artwork used elsewhere retains its placeholder labels.
 
-Oona’s current opening reaction moves the existing seated illustration. Future walking or other pose-based animation would need approved sprite frames at the agreed canvas size.
+Future animation frames must share the same canvas and consistent character positioning. Agree the exact frame counts and dimensions before artwork creation. Oona’s existing opening reaction moves the current portrait.

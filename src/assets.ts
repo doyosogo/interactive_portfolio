@@ -12,9 +12,9 @@ export const artwork = {
   rostaroo: { path: 'assets/placeholders/rostaroo.svg', width: 160, height: 64, alt: 'Pixel illustration of a calendar with highlighted shifts', placeholder: true },
   anivue: { path: 'assets/placeholders/anivue.svg', width: 160, height: 64, alt: 'Pixel illustration of a catalogue screen and search lens', placeholder: true },
   gymquest: { path: 'assets/placeholders/gymquest.svg', width: 160, height: 64, alt: 'Pixel illustration of a barbell and progress bars', placeholder: true },
-  portrait: { path: 'assets/placeholders/victor-portrait.svg', width: 128, height: 128, alt: 'Provisional pixel-art head and shoulders', placeholder: true },
-  fullBody: { path: 'assets/placeholders/victor-full-body.svg', width: 96, height: 160, alt: 'Provisional full-body pixel-art character', placeholder: true },
-  oona: { path: 'assets/placeholders/oona.svg', width: 48, height: 48, alt: 'Provisional pixel-art Ragdoll cat sitting with her tail raised', placeholder: true },
+  portrait: { path: 'assets/characters/victor-portrait.png', width: 1024, height: 1024, alt: 'Pixel-art portrait with curly brown hair and a silver necklace', placeholder: false },
+  fullBody: { path: 'assets/characters/victor-full-body.png', width: 704, height: 1408, alt: 'Full-body pixel art in a black T-shirt, jeans and trainers', placeholder: false },
+  oona: { path: 'assets/characters/oona.png', width: 1024, height: 1024, alt: 'Pixel-art portrait of a blue-eyed Ragdoll with cream fur', placeholder: false },
 } satisfies Record<string, Artwork>
 
 export const publicAssetUrl = (path: string) => import.meta.env.BASE_URL + path

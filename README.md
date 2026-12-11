@@ -14,7 +14,7 @@ Victor Godoy's software development portfolio. The portfolio includes shareable 
 | [![PAWTEL case-study window with a fictional three-night booking quote and awaiting-payment status](docs/images/portfolio/03-pawtel-demo.png)](docs/images/portfolio/03-pawtel-demo.png) | [![Rostaroo case-study window showing the published fictional café roster](docs/images/portfolio/04-rostaroo-demo.png)](docs/images/portfolio/04-rostaroo-demo.png) |
 | Fictional host acceptance and AUD pricing | Fictional roster after first publication |
 | **About and Oona** | **Mobile welcome** |
-| [![About collage with Victor’s labelled character placeholders and Oona’s introduction open](docs/images/portfolio/06-about-desktop.png)](docs/images/portfolio/06-about-desktop.png) | [![Responsive portfolio welcome window and navigation at 390 pixels wide](docs/images/portfolio/07-home-mobile.png)](docs/images/portfolio/07-home-mobile.png) |
+| [![About collage with Victor’s full-body artwork and portrait, with Oona’s artwork and introduction](docs/images/portfolio/06-about-desktop.png)](docs/images/portfolio/06-about-desktop.png) | [![Responsive portfolio welcome window and navigation at 390 pixels wide](docs/images/portfolio/07-home-mobile.png)](docs/images/portfolio/07-home-mobile.png) |
 | About windows and Oona’s introduction | Responsive layout at 390px |
 
 The booking and roster images show fictional browser simulations. The Rostaroo project card shows the full application’s Manager Dashboard with synthetic Banksia Café data. See the [capture record and regeneration instructions](docs/images/portfolio/README.md).
@@ -44,7 +44,7 @@ The portfolio is live on [GitHub Pages](https://doyosogo.github.io/interactive_p
 
 ## Content and artwork
 
-Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. The project cards show application screenshots with captions. Frankie and the character art use labelled SVG placeholders. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-rip-and-sleeve`, `#project-anivue` and `#project-gymquest`. PAWTEL, Rostaroo and Rip and Sleeve are featured, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo presents a completed full-stack MVP for Australian hospitality, with the official logo, premium desktop and mobile application captures and a separate simplified browser roster demo. Rip and Sleeve links to its live Pokémon pack simulator and shows the shop, reveal, collection and binder. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [artwork replacement instructions](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
+Edit the welcome and About copy in `src/content.ts` and the case studies, skill evidence and galleries in `src/projects.ts`. The project cards show application screenshots with captions. The About panels display the final pixel artwork for Victor and Oona. Frankie uses a labelled SVG placeholder. Project links use `#project-pawtel`, `#project-rostaroo`, `#project-rip-and-sleeve`, `#project-anivue` and `#project-gymquest`. PAWTEL, Rostaroo and Rip and Sleeve are featured, followed by Additional projects. Any case study can be opened directly or revisited with Back and Forward. PAWTEL links to its existing external browser-only showcase. Rostaroo presents a completed full-stack MVP for Australian hospitality, with the official logo, premium desktop and mobile application captures and a separate simplified browser roster demo. Rip and Sleeve links to its live Pokémon pack simulator and shows the shop, reveal, collection and binder. Anivue links to its live catalogue prototype. GymQuest is presented through source and screenshots. See [project evidence and gallery provenance](docs/PROJECT_EVIDENCE.md). Email, LinkedIn and CV links are unset. See the [About artwork details](docs/ART_ASSETS.md) and [remaining work](docs/ROADMAP.md).
 
 ## Downloadable portfolio companion
 
@@ -54,7 +54,7 @@ Run `npm run portfolio:pdf` from the repository root with dependencies and Googl
 
 Regenerate and review every page when the selected project copy, screenshots or links change. Check pagination, selectable text and link destinations, then compare the PDF under `public/downloads/` with the copy in `dist/downloads/`.
 
-The published Rostaroo 2.0 portfolio update includes a four-page, 4,867,080-byte PDF and refreshed Projects, Rostaroo demo and About images. The other four README captures retain their original provenance. To reproduce the selective refresh, run `npm run screenshots -- 02-projects-desktop 04-rostaroo-demo 06-about-desktop`. [Capture record](docs/images/portfolio/README.md)
+The published Rostaroo 2.0 portfolio update includes a four-page, 4,867,080-byte PDF and refreshed Projects, Rostaroo demo and About images. See the capture record for the current revision of each image. To reproduce the selective refresh, run `npm run screenshots -- 02-projects-desktop 04-rostaroo-demo 06-about-desktop`. [Capture record](docs/images/portfolio/README.md)
 
 ## Project window controls
 

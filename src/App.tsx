@@ -45,8 +45,8 @@ export function App() {
         <section id="about" aria-labelledby="about-heading">
           <h2 id="about-heading">About me</h2>
           <div className="about-grid">
-            <Window title="Character" className="character-panel"><ArtFigure art={artwork.fullBody} label="Victor" /></Window>
-            <Window title="Portrait" className="portrait-panel"><ArtFigure art={artwork.portrait} label="Victor" /></Window>
+            <Window title="Character" className="character-panel"><ArtFigure art={artwork.fullBody} label="Victor Godoy" /></Window>
+            <Window title="Portrait" className="portrait-panel"><ArtFigure art={artwork.portrait} label="Victor Godoy" /></Window>
             <Window title="Profile" className="profile-panel"><ul>{profile.map(label => <li key={label}>{label}</li>)}</ul></Window>
             <Window title="My story" className="story-panel">
               <div className="story">{about.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
@@ -54,8 +54,10 @@ export function App() {
             <Window title="Companion" className="companion-panel">
               <details>
                 <summary>
-                  <PixelArt art={artwork.oona} decorative />
-                  <span><strong>Meet Oona</strong><small>Victor’s Ragdoll cat{artwork.oona.placeholder && ' · Placeholder art'}</small></span>
+                  <span className="companion-summary">
+                    <PixelArt art={artwork.oona} decorative />
+                    <span><strong>Meet Oona</strong><small>Victor’s Ragdoll cat</small></span>
+                  </span>
                 </summary>
                 <p>{oonaIntroduction}</p>
               </details>

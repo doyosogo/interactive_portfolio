@@ -205,7 +205,7 @@ async function capture(chrome, url, scratch, capturedAt, selection) {
       await visit(name)
       await click(select('.companion-panel summary'), 'Oona introduction')
       await wait('document.querySelector(".companion-panel details").open', 'open Oona panel')
-      await section(name, '#about', { top: -5 })
+      await section(name, '#about')
     },
     '07-home-mobile': name => home(name, mobile),
   }

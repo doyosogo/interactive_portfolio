@@ -1,6 +1,6 @@
 # Portfolio screenshot gallery
 
-These images are genuine renders of the local production build served beneath `/interactive_portfolio/`. The gallery uses the site’s existing placeholders and fictional simulations.
+These images are genuine renders of the local production build served beneath `/interactive_portfolio/`. The gallery includes final About artwork, Frankie’s placeholder and fictional simulations.
 
 | Image | Framing and state |
 | --- | --- |
@@ -9,7 +9,7 @@ These images are genuine renders of the local production build served beneath `/
 | [03-pawtel-demo.png](03-pawtel-demo.png) | Cropped case-study window with Host preview after a fictional three-night request was accepted. The $171.77 AUD quote and awaiting-payment status remain visible. |
 | [04-rostaroo-demo.png](04-rostaroo-demo.png) | Cropped case-study window with Manager preview after adding Ada’s Monday shift and publishing the sample roster. |
 | [05-tools-desktop.png](05-tools-desktop.png) | Tools controls filtered by React, with React Router selected and its three case-study links visible. |
-| [06-about-desktop.png](06-about-desktop.png) | Full About collage with Oona’s introduction open and the placeholder labels visible. |
+| [06-about-desktop.png](06-about-desktop.png) | Full About collage with Victor’s final full-body artwork and portrait, and Oona’s final portrait with her introduction open. |
 | [07-home-mobile.png](07-home-mobile.png) | Mobile navigation and introduction at 390px wide, with the welcome content stacked. |
 
 Desktop captures use a 1440 × 1080 viewport. The mobile capture uses 390 × 920. Images are cropped to their relevant rendered regions and saved as lossless PNGs at device scale 1. The script waits for fonts and visible artwork, emulates reduced motion and opens a fresh document for each capture.
@@ -41,6 +41,6 @@ PAWTEL’s check-in is seven days ahead of the capture’s UTC date, with checko
 | `03-pawtel-demo.png` | 874 × 571 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
 | `04-rostaroo-demo.png` | 874 × 799 px | 2026-12-04 | `6297ea0775795126ebec8cd24436edfffec0a4b1 (with local site changes)` |
 | `05-tools-desktop.png` | 1161 × 718 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
-| `06-about-desktop.png` | 1161 × 758 px | 2026-12-04 | `6297ea0775795126ebec8cd24436edfffec0a4b1 (with local site changes)` |
+| `06-about-desktop.png` | 1161 × 872 px | 2026-12-11 | `f66fd4bea3d659182d801d369943429e1f675529 (with local site changes)` |
 | `07-home-mobile.png` | 390 × 838 px | 2026-12-03 | `8891b59fde3cfea206657d513f31e2c93bfd4045` |
 <!-- capture-metadata:end -->
